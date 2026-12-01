@@ -2,7 +2,17 @@ import express from "express";
 import path from "path";
 import cors from "cors";
 import fs from "fs";
+import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
+
+const getAppDir = () => {
+  try {
+    if (typeof __dirname !== "undefined") return __dirname;
+    if (typeof import.meta !== "undefined" && import.meta.url) return path.dirname(fileURLToPath(import.meta.url));
+  } catch (e) {}
+  return process.cwd();
+};
+const appDir = getAppDir();
 import {
   fetchFounderProfileFromFirestore,
   saveFounderProfileToFirestore,
@@ -33,6 +43,7 @@ import {
   fetchAllAppUsersFromFirestore
 } from "./src/lib/firebaseService";
 import { DEFAULT_LANDING_PAGES } from "./src/data/defaultLandingPages";
+import { DEFAULT_PRICE_LIST } from "./src/data/defaultPriceList";
 
 async function startServer() {
   const app = express();
@@ -287,7 +298,7 @@ async function startServer() {
     fs.mkdirSync(UPLOADS_DIR, { recursive: true });
   }
   app.use("/uploads", express.static(UPLOADS_DIR));
-  app.use(express.static(path.join(process.cwd(), "public")));
+  app.use(express.static(path.join(process.cwd(), "public"), { redirect: false }));
 
   // Health check
   app.get("/api/health", (req, res) => {
@@ -1882,6 +1893,11 @@ La tecnología no debe ser complicada ni costosa; debe resolver problemas reales
     return res.json([]);
   });
 
+  // Redirección permanente de URLs de logos anteriores al nuevo logotipo oficial 3D
+  app.get(["/frutigo-logo-oficial-amarillo.svg", "/frutigo-driver-logo.svg"], (req, res) => {
+    return res.redirect(301, "/logo.svg");
+  });
+
   app.get("/api/logo", (req, res) => {
     try {
       if (fs.existsSync(LOGO_FILE)) {
@@ -2624,7 +2640,7 @@ La tecnología no debe ser complicada ni costosa; debe resolver problemas reales
 
   // Endpoint de Registro de Usuarios para la App Fruti Go (frutigo.com.mx/registrofrutigo)
   app.post("/api/app-users/register", async (req, res) => {
-    const { name, email, phone, role, password, termsAccepted, source } = req.body;
+    const { name, email, phone, role, password, termsAccepted, source, id, uid } = req.body;
     if (!name || !email || !phone) {
       return res.status(400).json({ error: "Nombre, Correo y Teléfono son requeridos." });
     }
@@ -2644,8 +2660,11 @@ La tecnología no debe ser complicada ni costosa; debe resolver problemas reales
       const validRoles = ["cliente", "repartidor", "negocio"];
       const userRole = validRoles.includes(role) ? role : "cliente";
 
+      const registrationId = id || uid || ("REG-" + Date.now().toString());
+
       const newRegistration = {
-        id: "REG-" + Date.now().toString(),
+        id: registrationId,
+        uid: uid || registrationId,
         name: name.trim(),
         email: email.trim().toLowerCase(),
         phone: phone.trim(),
@@ -2730,6 +2749,38 @@ La tecnología no debe ser complicada ni costosa; debe resolver problemas reales
       console.error("Error al consultar usuarios en /api/admin/firestore-users:", err);
       return res.status(500).json({ error: "Error al consultar usuarios", details: err?.message });
     }
+  });
+
+  // Public Firebase Config endpoint for client SDK initialization
+  app.get("/api/firebase-config", (req, res) => {
+    try {
+      const configPath = path.join(process.cwd(), "firebase-applet-config.json");
+      if (fs.existsSync(configPath)) {
+        const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
+        return res.json({
+          apiKey: config.apiKey,
+          authDomain: config.authDomain,
+          projectId: config.projectId,
+          storageBucket: config.storageBucket,
+          messagingSenderId: config.messagingSenderId,
+          appId: config.appId,
+          measurementId: config.measurementId,
+          firestoreDatabaseId: config.firestoreDatabaseId
+        });
+      }
+    } catch (e) {
+      console.error("Error al leer firebase-applet-config.json:", e);
+    }
+    return res.json({
+      apiKey: "AIzaSyCm1EUlxSpq6doLX6BeYS6g2WoIs3_fots",
+      authDomain: "frutigo3.firebaseapp.com",
+      projectId: "frutigo3",
+      storageBucket: "frutigo3.firebasestorage.app",
+      messagingSenderId: "239107098556",
+      appId: "1:239107098556:web:b6d80dd4c5f8c953200db9",
+      measurementId: "G-N6T3QQFYPD",
+      firestoreDatabaseId: "ai-studio-frutigolegal-e24f3e6d-e4ee-4427-b37c-c816732f16a6"
+    });
   });
 
   app.post("/api/deletion-requests", (req, res) => {
@@ -2989,32 +3040,180 @@ La tecnología no debe ser complicada ni costosa; debe resolver problemas reales
     }
   });
 
+  const PLATFORM_RENTAL_FILE = path.join(process.cwd(), "data", "platform_rental_inquiries.json");
+
+  // Endpoint de Solicitudes de Renta de Plataforma Fruti Go (/renta-de-plataforma)
+  app.post("/api/platform-rental-inquiries", async (req, res) => {
+    try {
+      const { fullName, email, phone, stateCity, estimatedUsers, targetZone, comments } = req.body;
+      if (!fullName || !email || !phone || !stateCity) {
+        return res.status(400).json({ error: "Faltan campos obligatorios para la solicitud de renta." });
+      }
+
+      const newInquiry = {
+        id: "RENTA-" + Date.now(),
+        fullName,
+        email,
+        phone,
+        stateCity,
+        estimatedUsers: estimatedUsers || "No especificado",
+        targetZone: targetZone || "No especificado",
+        comments: comments || "",
+        status: "pendiente",
+        createdAt: new Date().toISOString()
+      };
+
+      let inquiries: any[] = [];
+      if (!fs.existsSync(path.dirname(PLATFORM_RENTAL_FILE))) {
+        fs.mkdirSync(path.dirname(PLATFORM_RENTAL_FILE), { recursive: true });
+      }
+      if (fs.existsSync(PLATFORM_RENTAL_FILE)) {
+        try {
+          inquiries = JSON.parse(fs.readFileSync(PLATFORM_RENTAL_FILE, "utf-8"));
+        } catch (e) {
+          inquiries = [];
+        }
+      }
+      inquiries.unshift(newInquiry);
+      fs.writeFileSync(PLATFORM_RENTAL_FILE, JSON.stringify(inquiries, null, 2), "utf-8");
+
+      return res.json({ success: true, inquiry: newInquiry });
+    } catch (err: any) {
+      console.error("Error al registrar solicitud de renta de plataforma:", err);
+      return res.status(500).json({ error: err.message || "Error al procesar la solicitud." });
+    }
+  });
+
+  app.get("/api/platform-rental-inquiries", (_req, res) => {
+    try {
+      if (fs.existsSync(PLATFORM_RENTAL_FILE)) {
+        const list = JSON.parse(fs.readFileSync(PLATFORM_RENTAL_FILE, "utf-8"));
+        return res.json({ success: true, inquiries: list });
+      }
+      return res.json({ success: true, inquiries: [] });
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message });
+    }
+  });
+
+  const PRICE_LIST_FILE = path.join(process.cwd(), "data", "price_list.json");
+
+  // Endpoint to fetch price list data (public & admin)
+  app.get("/api/price-list", (_req, res) => {
+    try {
+      if (fs.existsSync(PRICE_LIST_FILE)) {
+        const data = JSON.parse(fs.readFileSync(PRICE_LIST_FILE, "utf-8"));
+        return res.json(data);
+      }
+      return res.json(DEFAULT_PRICE_LIST);
+    } catch (err: any) {
+      console.error("Error reading price_list.json:", err);
+      return res.json(DEFAULT_PRICE_LIST);
+    }
+  });
+
+  // Admin endpoint to save updated price list
+  app.post("/api/admin/price-list", (req, res) => {
+    try {
+      const { password, priceList } = req.body;
+      if (password !== "1234" && password !== "fruti05") {
+        return res.status(401).json({ error: "Acceso no autorizado" });
+      }
+
+      if (!priceList || !Array.isArray(priceList.items)) {
+        return res.status(400).json({ error: "Estructura de lista de precios no válida" });
+      }
+
+      if (!fs.existsSync(path.dirname(PRICE_LIST_FILE))) {
+        fs.mkdirSync(path.dirname(PRICE_LIST_FILE), { recursive: true });
+      }
+
+      fs.writeFileSync(PRICE_LIST_FILE, JSON.stringify(priceList, null, 2), "utf-8");
+
+      // Update static HTML files if present
+      const targets = [
+        path.join(process.cwd(), "public", "listaprecios.html"),
+        path.join(process.cwd(), "dist", "listaprecios.html"),
+        path.join(process.cwd(), "public", "listaprecios", "index.html"),
+        path.join(process.cwd(), "dist", "listaprecios", "index.html")
+      ];
+
+      targets.forEach((filePath) => {
+        if (fs.existsSync(filePath)) {
+          try {
+            let html = fs.readFileSync(filePath, "utf-8");
+            html = html.replace(/const DEFAULT_DATA = \{[\s\S]*?\n    \};/, `const DEFAULT_DATA = ${JSON.stringify(priceList, null, 2)};`);
+            fs.writeFileSync(filePath, html, "utf-8");
+          } catch (e) {
+            console.warn("Could not update static HTML with new price list:", e);
+          }
+        }
+      });
+
+      return res.json({ success: true, message: "Lista de precios guardada con éxito", priceList });
+    } catch (err: any) {
+      console.error("Error saving price list:", err);
+      return res.status(500).json({ error: err.message || "Error al guardar la lista de precios" });
+    }
+  });
+
   // Dedicated SEO Landing Pages for Fruti Go Driver services
   const driverLandingPages: Record<string, string> = {
     "/taxis": "taxis.html",
+    "/taxis/": "taxis.html",
     "/taxis.html": "taxis.html",
     "/ciudad-a-ciudad": "ciudad-a-ciudad.html",
+    "/ciudad-a-ciudad/": "ciudad-a-ciudad.html",
     "/ciudad-a-ciudad.html": "ciudad-a-ciudad.html",
     "/fletes-y-carga": "fletes-y-carga.html",
+    "/fletes-y-carga/": "fletes-y-carga.html",
     "/fletes-y-carga.html": "fletes-y-carga.html",
     "/taxi-pet": "taxi-pet.html",
-    "/taxi-pet.html": "taxi-pet.html"
+    "/taxi-pet/": "taxi-pet.html",
+    "/taxi-pet.html": "taxi-pet.html",
+    "/proveedor": "proveedor.html",
+    "/proveedor/": "proveedor.html",
+    "/proveedor.html": "proveedor.html",
+    "/proveedores": "proveedor.html",
+    "/proveedores/": "proveedor.html",
+    "/proveedores.html": "proveedor.html",
+    "/renta-de-plataforma": "renta-de-plataforma.html",
+    "/renta-de-plataforma/": "renta-de-plataforma.html",
+    "/renta-de-plataforma.html": "renta-de-plataforma.html",
+    "/listaprecios": "listaprecios.html",
+    "/listaprecios/": "listaprecios.html",
+    "/listaprecios.html": "listaprecios.html",
+    "/lista-precios": "listaprecios.html",
+    "/lista-precios/": "listaprecios.html",
+    "/lista-precios.html": "listaprecios.html"
   };
 
   const driverPageKeyMap: Record<string, string> = {
     "taxis.html": "taxis",
     "ciudad-a-ciudad.html": "ciudad-a-ciudad",
     "fletes-y-carga.html": "fletes-y-carga",
-    "taxi-pet.html": "taxi-pet"
+    "taxi-pet.html": "taxi-pet",
+    "proveedor.html": "proveedor",
+    "renta-de-plataforma.html": "renta-de-plataforma",
+    "listaprecios.html": "listaprecios"
   };
 
   Object.entries(driverLandingPages).forEach(([route, filename]) => {
     app.get(route, (_req, res) => {
-      let filePath = path.join(process.cwd(), "public", filename);
-      if (!fs.existsSync(filePath)) {
-        filePath = path.join(process.cwd(), "dist", filename);
-      }
-      if (fs.existsSync(filePath)) {
+      const folderName = filename.replace(/\.html$/, "");
+      const candidates = [
+        path.join(process.cwd(), "public", filename),
+        path.join(process.cwd(), "dist", filename),
+        path.join(process.cwd(), "public", folderName, "index.html"),
+        path.join(process.cwd(), "dist", folderName, "index.html"),
+        path.join(appDir, filename),
+        path.join(appDir, "public", filename),
+        path.join(appDir, "..", "public", filename),
+        path.join(appDir, "..", "dist", filename)
+      ];
+      const filePath = candidates.find((p) => fs.existsSync(p));
+
+      if (filePath) {
         let html = fs.readFileSync(filePath, "utf-8");
         const pageKey = driverPageKeyMap[filename];
         if (pageKey) {
@@ -3536,7 +3735,7 @@ La tecnología no debe ser complicada ni costosa; debe resolver problemas reales
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, { redirect: false }));
     app.get("*", (req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });

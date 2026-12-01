@@ -1,5 +1,5 @@
 // Service Worker for FrutiGo
-const CACHE_NAME = 'frutigo-cache-v1';
+const CACHE_NAME = 'frutigo-cache-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

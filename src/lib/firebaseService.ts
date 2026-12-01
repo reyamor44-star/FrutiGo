@@ -14,6 +14,19 @@ try {
   console.error("No se pudo cargar firebase-applet-config.json:", e);
 }
 
+if (!firebaseConfig) {
+  firebaseConfig = {
+    apiKey: "AIzaSyCm1EUlxSpq6doLX6BeYS6g2WoIs3_fots",
+    authDomain: "frutigo3.firebaseapp.com",
+    projectId: "frutigo3",
+    storageBucket: "frutigo3.firebasestorage.app",
+    messagingSenderId: "239107098556",
+    appId: "1:239107098556:web:b6d80dd4c5f8c953200db9",
+    measurementId: "G-N6T3QQFYPD",
+    firestoreDatabaseId: "ai-studio-frutigolegal-e24f3e6d-e4ee-4427-b37c-c816732f16a6"
+  };
+}
+
 let dbInstance: any = null;
 let storageInstance: any = null;
 

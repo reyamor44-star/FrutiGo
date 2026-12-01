@@ -1,6 +1,8 @@
 {
   "hosting": {
     "public": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "!**/.well-known/**",
@@ -66,6 +68,54 @@
       }
     ],
     "rewrites": [
+      {
+        "source": "/renta-de-plataforma",
+        "destination": "/renta-de-plataforma.html"
+      },
+      {
+        "source": "/renta-de-plataforma/**",
+        "destination": "/renta-de-plataforma.html"
+      },
+      {
+        "source": "/proveedor",
+        "destination": "/proveedor.html"
+      },
+      {
+        "source": "/proveedor/**",
+        "destination": "/proveedor.html"
+      },
+      {
+        "source": "/proveedores",
+        "destination": "/proveedor.html"
+      },
+      {
+        "source": "/proveedores/**",
+        "destination": "/proveedor.html"
+      },
+      {
+        "source": "/taxis",
+        "destination": "/taxis.html"
+      },
+      {
+        "source": "/ciudad-a-ciudad",
+        "destination": "/ciudad-a-ciudad.html"
+      },
+      {
+        "source": "/fletes-y-carga",
+        "destination": "/fletes-y-carga.html"
+      },
+      {
+        "source": "/taxi-pet",
+        "destination": "/taxi-pet.html"
+      },
+      {
+        "source": "/listaprecios",
+        "destination": "/listaprecios.html"
+      },
+      {
+        "source": "/listaprecios/**",
+        "destination": "/listaprecios.html"
+      },
       {
         "source": "**",
         "destination": "/index.html"

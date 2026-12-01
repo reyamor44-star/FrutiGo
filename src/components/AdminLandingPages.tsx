@@ -123,12 +123,14 @@ export default function AdminLandingPages({ adminPassword }: AdminLandingPagesPr
     { id: "taxis", name: "1. Taxis ZMG", icon: "🚖", url: "https://frutigo.com.mx/taxis" },
     { id: "ciudad-a-ciudad", name: "2. Ciudad a Ciudad", icon: "🚗", url: "https://frutigo.com.mx/ciudad-a-ciudad" },
     { id: "fletes-y-carga", name: "3. Fletes y Carga", icon: "📦", url: "https://frutigo.com.mx/fletes-y-carga" },
-    { id: "taxi-pet", name: "4. Taxi Pet", icon: "🐾", url: "https://frutigo.com.mx/taxi-pet" }
+    { id: "taxi-pet", name: "4. Taxi Pet", icon: "🐾", url: "https://frutigo.com.mx/taxi-pet" },
+    { id: "renta-de-plataforma", name: "5. Renta Plataforma", icon: "🏢", url: "https://frutigo.com.mx/renta-de-plataforma" },
+    { id: "listaprecios", name: "6. Lista de Precios", icon: "📋", url: "https://frutigo.com.mx/listaprecios" }
   ];
 
   return (
     <div className="space-y-6">
-      {/* Top Banner Notice with the 4 Exact URLs */}
+      {/* Top Banner Notice with the Exact URLs */}
       <div className="bg-gradient-to-r from-emerald-900 via-zinc-900 to-zinc-900 border border-emerald-500/30 rounded-2xl p-5 text-white shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -137,10 +139,10 @@ export default function AdminLandingPages({ adminPassword }: AdminLandingPagesPr
               <span>Indexación Google Search Console & Editor de Textos</span>
             </div>
             <h3 className="text-lg sm:text-xl font-black">
-              Las 4 URLs Oficiales para Indexar en Search Console
+              URLs Oficiales para Indexar y Compartir Directamente
             </h3>
             <p className="text-xs sm:text-sm text-zinc-300 mt-1 max-w-3xl">
-              Copia cada una de estas 4 URLs para introducirlas en la herramienta de <strong>Inspección de URLs</strong> de Google Search Console y solicitar su indexación. Puedes editar los textos de cada una justo abajo para que las personas lean exactamente tu propuesta de valor al entrar desde Google.
+              Copia o abre directamente cada una de estas URLs. Puedes introducirlas en <strong>Google Search Console</strong> o compartirlas directamente con clientes. Al abrirlas desde aquí o desde la barra de direcciones de tu navegador, abren de inmediato sin intermediarios.
             </p>
           </div>
 

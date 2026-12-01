@@ -7,6 +7,8 @@ Allow: /taxis
 Allow: /ciudad-a-ciudad
 Allow: /fletes-y-carga
 Allow: /taxi-pet
+Allow: /listaprecios
+Allow: /listaprecios.html
 Allow: /tienda
 Allow: /sobre-el-desarrollador
 Allow: /desarrollador

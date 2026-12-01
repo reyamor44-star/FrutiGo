@@ -301,6 +301,31 @@ export const SEO_SECTION_DATA: Record<string, SeoConfig> = {
     image: DEFAULT_BRAND_IMAGE,
     imageAlt: "Registro de Taxis en Fruti Go Driver | 0% Comisión en Guadalajara",
   },
+  listaprecios: {
+    title: "Lista Oficial de Precios y Tarifas | Fruti Go Zapopan y Guadalajara",
+    ogTitle: "Lista Oficial de Precios y Tarifas | Fruti Go Zapopan y Guadalajara",
+    twitterTitle: "Lista Oficial de Precios y Tarifas | Fruti Go",
+    description:
+      "Lista oficial y actualizada de precios al mayoreo de frutas y verduras frescas en Guadalajara y Zapopan, tarifas de transporte y fletes Fruti Go Driver 0% comisión. Descarga en PDF oficial.",
+    ogDescription:
+      "Consulta y descarga la lista oficial de precios al mayoreo de frutas, verduras y tarifas de logística Fruti Go. Actualizada al día con descarga directa en PDF.",
+    keywords: `${CORE_BRAND_KEYWORDS}, lista de precios frutas y verduras Guadalajara, precios mayoreo mercado de abastos, tarifas fletes zapopan, fletes transporte, descargar lista de precios pdf`,
+    canonicalUrl: "https://frutigo.com.mx/listaprecios",
+    ogType: "website",
+    image: DEFAULT_BRAND_IMAGE,
+    imageAlt: "Lista Oficial de Precios y Tarifas Fruti Go",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "OfferCatalog",
+      "name": "Lista Oficial de Precios y Tarifas Fruti Go",
+      "url": "https://frutigo.com.mx/listaprecios",
+      "provider": {
+        "@type": "Organization",
+        "name": "FrutiGo Technologies & Logistics",
+        "url": "https://frutigo.com.mx"
+      }
+    }
+  },
 };
 
 /**

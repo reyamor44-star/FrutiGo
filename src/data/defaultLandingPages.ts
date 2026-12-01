@@ -34,7 +34,7 @@ export const DEFAULT_LANDING_PAGES: Record<string, LandingPageContent> = {
     sectionTitle: "¿Por qué afiliar tu taxi a Fruti Go Driver?",
     sectionSubtitle: "Un modelo transparente y accesible para el gremio taxista de la Zona Metropolitana de Guadalajara.",
 
-    whatsappPhone: "+523318253304",
+    whatsappPhone: "+523317093598",
     whatsappPretext: "Hola, deseo registrar mi taxi en Fruti Go Driver Guadalajara y aprovechar la promoción de 0% comisión por 2 meses",
 
     ctaBannerTitle: "¿Manejas un taxi en Guadalajara? Comienza a ganar más",
@@ -81,7 +81,7 @@ export const DEFAULT_LANDING_PAGES: Record<string, LandingPageContent> = {
     sectionTitle: "Destinos más solicitados saliendo de Guadalajara",
     sectionSubtitle: "Atiende traslados ejecutivos, familiares y turísticos a los principales corredores carreteros.",
 
-    whatsappPhone: "+523318253304",
+    whatsappPhone: "+523317093598",
     whatsappPretext: "Hola, deseo activar la categoría de Viajes Ciudad a Ciudad en Fruti Go Driver con la promo de 0% comisión por 2 meses",
 
     ctaBannerTitle: "¿Tu auto está listo para carretera? Gana más en cada trayecto",
@@ -128,7 +128,7 @@ export const DEFAULT_LANDING_PAGES: Record<string, LandingPageContent> = {
     sectionTitle: "Pon a trabajar tu camioneta con rentabilidad real",
     sectionSubtitle: "No dejes tu vehículo de carga estacionado. Consigue clientes directos todos los días.",
 
-    whatsappPhone: "+523318253304",
+    whatsappPhone: "+523317093598",
     whatsappPretext: "Hola, deseo registrar mi camioneta de carga en Fruti Go Driver con 0% comisión por 2 meses",
 
     ctaBannerTitle: "¿Tienes camioneta de carga? Hazla rendir al máximo",
@@ -175,7 +175,7 @@ export const DEFAULT_LANDING_PAGES: Record<string, LandingPageContent> = {
     sectionTitle: "¿Por qué conducir para Taxi Pet en Fruti Go Driver?",
     sectionSubtitle: "Un nicho de alta fidelidad, excelente trato y tarifas justas que reconocen tu servicio.",
 
-    whatsappPhone: "+523318253304",
+    whatsappPhone: "+523317093598",
     whatsappPretext: "Hola, deseo registrarme como chofer Pet Friendly en Fruti Go Driver con 0% comisión por 2 meses",
 
     ctaBannerTitle: "¿Amas a los animales y tienes auto? Gana más hoy",
@@ -187,6 +187,100 @@ export const DEFAULT_LANDING_PAGES: Record<string, LandingPageContent> = {
     faq2Answer: "En la sección de perfil de conductor encontrarás tu billetera digital. Para tener saldo activo, puedes hacer una transferencia electrónica SPEI desde tu celular o hacer un depósito manual en efectivo en tiendas o bancos autorizados.",
     faq3Question: "¿Cómo recibo el pago de los traslados Pet Friendly?",
     faq3Answer: "El usuario te paga directamente en efectivo al concluir el traslado, asegurando disponibilidad inmediata de tu dinero sin esperas bancarias."
+  },
+
+  "renta-de-plataforma": {
+    id: "renta-de-plataforma",
+    path: "/renta-de-plataforma",
+    url: "https://frutigo.com.mx/renta-de-plataforma",
+    filename: "renta-de-plataforma.html",
+    name: "5. Renta de Plataforma (Concesión por Zona)",
+    icon: "🏢",
+    themeColor: "#0D7A3F",
+
+    title: "Renta de Plataforma Fruti Go | Concesión y Despliegue por Zona - frutigo.com.mx",
+    metaDescription: "Renta la plataforma tecnológica de Fruti Go para operar tu propio sistema de repartos y mandados en tu ciudad o zona geográfica con tu propio panel de administración.",
+    keywords: "renta de plataforma de reparto, franquicia delivery México, software para mandados y envios, concesion tecnologica reparto, app de entregas marca blanca, panel de control repartidores zona, rentar app estilo uber eats rappi",
+
+    topBarText: "CONCESIÓN TECNOLÓGICA FRUTI GO • Opera tu propio sistema de repartos y mandados en tu ciudad o municipio",
+    badgeText: "🏢 CONCESIÓN TECNOLÓGICA • EXCLUSIVIDAD POR ZONA GEOGRÁFICA",
+    heroH1Prefix: "Renta la Tecnología de",
+    heroH1Highlight: "Fruti Go para tu Ciudad",
+    heroDesc: "Inicia y opera tu propia empresa tecnológica de entregas, fletes y servicios bajo demanda en tu municipio o zona geográfica. Recibe tu propio panel administrativo independiente, control de tarifas, gestión de repartidores en tiempo real y asesoría técnica continua.",
+
+    benefit1: "Delimitación por geocercas: Control total del polígono o municipio exclusivo asignado.",
+    benefit2: "Panel de administración independiente: Monitorea pedidos, repartidores y comisiones en tiempo real.",
+    benefit3: "Despliegue rápido llave en mano: Tu plataforma operando en pocos días con soporte técnico.",
+    benefit4: "Ingresos directos: Administra tus propias tarifas, cobros a comercios y billeteras de choferes.",
+
+    cardTitle: "Concesión de Plataforma",
+    cardDesc: "Lleva la infraestructura digital de Fruti Go a tu región sin invertir meses en desarrollo de software.",
+    cardStatNumber: "100%",
+    cardStatText: "Control operativo independiente en tu ciudad con respaldo de servidores y tecnología.",
+
+    sectionTag: "Modelo de Negocio",
+    sectionTitle: "¿Por qué rentar la infraestructura de Fruti Go?",
+    sectionSubtitle: "Una solución probada, escalable y con herramientas integrales para operadores locales.",
+
+    whatsappPhone: "+523317093598",
+    whatsappPretext: "Hola, me interesa solicitar informes para rentar la plataforma Fruti Go en mi ciudad o zona geográfica",
+
+    ctaBannerTitle: "¿Listo para operar tu propia plataforma en tu ciudad?",
+    ctaBannerDesc: "Completa el formulario de solicitud de renta para evaluar la disponibilidad de tu municipio o zona geográfica.",
+
+    faq1Question: "¿En qué consiste la renta de la plataforma?",
+    faq1Answer: "Te otorgamos acceso completo como administrador operativo de Fruti Go para tu zona geográfica o municipio, permitiéndote registrar comercios locales, choferes y clientes bajo tus propias reglas y tarifas.",
+    faq2Question: "¿Cómo se delimita la zona de cobertura?",
+    faq2Answer: "Mediante geocercas digitales configuradas en el mapa satelital. Cada pedido o solicitud originada en tu perímetro asignado ingresa automáticamente a tu panel de administración.",
+    faq3Question: "¿Qué soporte técnico y actualizaciones recibo?",
+    faq3Answer: "Fruti Go se encarga del mantenimiento de servidores, seguridad en la nube, actualizaciones de apps y resolución de incidencias para que tú te concentres exclusivamente en la operación comercial y logística de tu zona."
+  },
+
+  "listaprecios": {
+    id: "listaprecios",
+    path: "/listaprecios",
+    url: "https://frutigo.com.mx/listaprecios",
+    filename: "listaprecios.html",
+    name: "6. Lista de Precios Oficial (PDF y Web)",
+    icon: "📋",
+    themeColor: "#0D7A3F",
+
+    title: "Lista Oficial de Precios y Tarifas | Fruti Go Zapopan y Guadalajara",
+    metaDescription: "Lista oficial y actualizada de precios al mayoreo de frutas y verduras frescas en Guadalajara y Zapopan, tarifas de transporte y fletes Fruti Go Driver 0% comisión. Descarga en PDF oficial.",
+    keywords: "lista de precios frutas y verduras guadalajara, precios mercado de abastos zapopan, lista de precios mayoreo frutigo, tarifas fletes guadalajara, fletes ligeros zapopan, taxi pet tarifa guadalajara, transporte sin comision jalisco, descargar lista de precios pdf",
+
+    topBarText: "LISTA OFICIAL DE PRECIOS VIGENTES • Consulta en vivo y descarga en PDF con formato oficial",
+    badgeText: "📋 EDICIÓN VIGENTE 2026 • ACTUALIZACIÓN DIARIA",
+    heroH1Prefix: "Lista Oficial de Precios y Tarifas",
+    heroH1Highlight: "Fruti Go Zapopan y GDL",
+    heroDesc: "Consulta los precios vigentes al mayoreo para restaurantes, fruterías, hoteles y comedores industriales, así como las tarifas oficiales de transporte, fletes y servicios de la plataforma Fruti Go Driver.",
+
+    benefit1: "Precios directos de Mercado de Abastos con calidad exportación.",
+    benefit2: "Descarga instantánea en PDF oficial para imprimir o compartir.",
+    benefit3: "Tarifas de transporte sin comisiones ocultas (0% comisión).",
+    benefit4: "Facturación electrónica CFDI 4.0 para personas físicas y morales.",
+
+    cardTitle: "Catálogo Mayorista y Logística",
+    cardDesc: "Precios transparentes y actualizados en tiempo real para cotizaciones rápidas.",
+    cardStatNumber: "100%",
+    cardStatText: "Precios transparentes en moneda nacional con opción de descarga en PDF.",
+
+    sectionTag: "Transparencia Comercial",
+    sectionTitle: "¿Por qué consultar la lista oficial Fruti Go?",
+    sectionSubtitle: "La mejor relación calidad-precio y certeza operativa en la Zona Metropolitana de Guadalajara.",
+
+    whatsappPhone: "+523317093598",
+    whatsappPretext: "Hola, me interesa hacer un pedido con base en la lista oficial de precios Fruti Go",
+
+    ctaBannerTitle: "¿Deseas descargar la lista completa en PDF?",
+    ctaBannerDesc: "Haz clic en el botón de descarga en la página para obtener el documento oficial con sellos, códigos y condiciones de entrega.",
+
+    faq1Question: "¿Con qué frecuencia se actualizan los precios?",
+    faq1Answer: "Los precios de frutas y verduras al mayoreo se ajustan conforme a las condiciones diarias del Mercado de Abastos y cosechas de temporada, garantizando siempre el precio más competitivo.",
+    faq2Question: "¿Cómo descargo la lista en formato PDF?",
+    faq2Answer: "Directamente desde frutigo.com.mx/listaprecios tocando el botón 'Descargar PDF'. El archivo se genera en alta resolución listo para imprimir o enviar por WhatsApp.",
+    faq3Question: "¿Cuentan con facturación electrónica CFDI 4.0?",
+    faq3Answer: "Sí, todos los pedidos al mayoreo y servicios de fletes o logística pueden facturarse con requisitos fiscales del SAT al momento de concretar la orden."
   }
 };
 

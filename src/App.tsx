@@ -54,6 +54,7 @@ import RegistroFrutigo from "./components/RegistroFrutigo";
 import FaqSection from "./components/FaqSection";
 import MobileInstallFloatBanner from "./components/MobileInstallFloatBanner";
 import SocialFooterLinks from "./components/SocialFooterLinks";
+import { PriceListPublicView } from "./components/PriceListPublicView";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -195,6 +196,40 @@ export default function App() {
       const path = window.location.pathname.toLowerCase().replace(/\/$/, "");
       const search = window.location.search.toLowerCase();
       const hash = window.location.hash.toLowerCase();
+
+      // Check if user is navigating directly to renta-de-plataforma or proveedor
+      if (
+        path === "/renta-de-plataforma" ||
+        path.startsWith("/renta-de-plataforma") ||
+        search.includes("renta-de-plataforma") ||
+        hash.includes("renta-de-plataforma")
+      ) {
+        return "renta-de-plataforma";
+      }
+
+      if (
+        path === "/proveedor" ||
+        path === "/proveedores" ||
+        path.startsWith("/proveedor") ||
+        search.includes("proveedor") ||
+        hash.includes("proveedor")
+      ) {
+        return "proveedor";
+      }
+
+      // Check if user is navigating directly to listaprecios
+      if (
+        path === "/listaprecios" ||
+        path === "/lista-precios" ||
+        path.startsWith("/listaprecios") ||
+        path.startsWith("/lista-precios") ||
+        search.includes("listaprecios") ||
+        search.includes("lista-precios") ||
+        hash.includes("listaprecios") ||
+        hash.includes("lista-precios")
+      ) {
+        return "listaprecios";
+      }
 
       // Check if user is navigating to registration page
       if (
@@ -365,6 +400,38 @@ export default function App() {
         }
 
         if (
+          path === "/renta-de-plataforma" ||
+          path.endsWith("/renta-de-plataforma") ||
+          path.includes("renta-de-plataforma") ||
+          search.includes("renta-de-plataforma") ||
+          hash.includes("renta-de-plataforma")
+        ) {
+          setActiveView("renta-de-plataforma");
+          return;
+        } else if (
+          path === "/proveedor" ||
+          path.endsWith("/proveedor") ||
+          path === "/proveedores" ||
+          path.endsWith("/proveedores") ||
+          path.includes("proveedor") ||
+          search.includes("proveedor") ||
+          hash.includes("proveedor")
+        ) {
+          setActiveView("proveedor");
+          return;
+        } else if (
+          path === "/listaprecios" ||
+          path.endsWith("/listaprecios") ||
+          path === "/lista-precios" ||
+          path.endsWith("/lista-precios") ||
+          path.includes("listaprecios") ||
+          search.includes("listaprecios") ||
+          hash.includes("listaprecios")
+        ) {
+          setActiveView("listaprecios");
+          updateDynamicMetadata(SEO_SECTION_DATA.listaprecios);
+          return;
+        } else if (
           path === "/registrofrutigo" ||
           path.endsWith("/registrofrutigo") ||
           path === "/registro" ||
@@ -1428,6 +1495,46 @@ export default function App() {
           <Loader2 className="w-20 h-20 text-brand-green/20 animate-spin absolute inset-0 -m-2" />
         </motion.div>
       </div>
+    );
+  }
+
+  if (activeView === "renta-de-plataforma") {
+    return (
+      <iframe
+        src="/renta-de-plataforma.html"
+        title="Renta de Plataforma Fruti Go | Concesión y Despliegue por Zona"
+        className="fixed inset-0 w-full h-full border-0 z-50 bg-slate-900"
+        style={{ width: "100vw", height: "100vh", border: "none" }}
+      />
+    );
+  }
+
+  if (activeView === "proveedor") {
+    return (
+      <iframe
+        src="/proveedor.html"
+        title="Proveedor de Frutas y Verduras al Mayoreo | Fruti Go"
+        className="fixed inset-0 w-full h-full border-0 z-50 bg-slate-900"
+        style={{ width: "100vw", height: "100vh", border: "none" }}
+      />
+    );
+  }
+
+  if (activeView === "listaprecios") {
+    return (
+      <PriceListPublicView
+        onNavigateHome={() => {
+          setActiveView("legal");
+          window.history.pushState(null, "", "/");
+        }}
+        onNavigateStore={() => {
+          setActiveView("tienda");
+          window.history.pushState(null, "", "/tienda");
+        }}
+        onNavigateAdmin={() => {
+          setActiveView("admin");
+        }}
+      />
     );
   }
 

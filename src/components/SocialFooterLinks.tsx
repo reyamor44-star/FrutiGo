@@ -168,6 +168,14 @@ export const SOCIAL_LINKS: SocialNetworkLink[] = [
     icon: ({ className = "w-3.5 h-3.5" }) => <Globe className={className} />
   },
   {
+    name: "Lista de Precios Oficial (PDF)",
+    url: "https://frutigo.com.mx/listaprecios",
+    category: "company",
+    ariaLabel: "Lista oficial de precios y tarifas Fruti Go con descarga en PDF",
+    badge: "PDF Oficial",
+    icon: ({ className = "w-3.5 h-3.5" }) => <Globe className={className} />
+  },
+  {
     name: "Contacto Oficial",
     url: "mailto:frutigo33@gmail.com",
     category: "contact",

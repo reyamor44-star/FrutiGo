@@ -19,6 +19,9 @@ import {
   Store,
   Briefcase
 } from "lucide-react";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
+import { auth, db, defaultDb } from "../lib/firebase";
 import { AppRegistrationData } from "../types";
 
 interface RegistroFrutigoProps {
@@ -73,16 +76,20 @@ export default function RegistroFrutigo({
     setErrorMsg(null);
 
     // Validation
-    if (!formData.name.trim()) {
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim().toLowerCase();
+    const cleanPhone = formData.phone.trim();
+
+    if (!cleanName) {
       setErrorMsg("Por favor, ingresa tu nombre completo.");
       return;
     }
-    if (!formData.email.trim() || !formData.email.includes("@")) {
+    if (!cleanEmail || !cleanEmail.includes("@")) {
       setErrorMsg("Por favor, ingresa un correo electrónico válido.");
       return;
     }
-    if (!formData.phone.trim() || formData.phone.length < 10) {
-      setErrorMsg("Por favor, ingresa un número telefónico de 10 dígitos.");
+    if (!cleanPhone || cleanPhone.length < 10) {
+      setErrorMsg("Por favor, ingresa un número telefónico de al menos 10 dígitos.");
       return;
     }
     if (!formData.password || formData.password.length < 6) {
@@ -101,53 +108,111 @@ export default function RegistroFrutigo({
     setIsLoading(true);
 
     try {
-      const payload: AppRegistrationData = {
-        name: formData.name.trim(),
-        email: formData.email.trim().toLowerCase(),
-        phone: formData.phone.trim(),
-        role: formData.role,
-        termsAccepted: true,
-        createdAt: new Date().toISOString(),
-        source: "web_registrofrutigo"
-      };
+      // 1. Crear el usuario en Firebase Authentication con createUserWithEmailAndPassword
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        cleanEmail,
+        formData.password
+      );
+      const firebaseUser = userCredential.user;
+      const userUid = firebaseUser.uid;
 
-      const res = await fetch("/api/app-users/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...payload,
-          password: formData.password
-        })
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "No se pudo completar el registro.");
+      // 2. Asignar el nombre del usuario en el perfil de Firebase Auth
+      try {
+        await updateProfile(firebaseUser, {
+          displayName: cleanName
+        });
+      } catch (profileErr) {
+        console.warn("No se pudo actualizar displayName en Auth:", profileErr);
       }
 
-      // Success: open celebration notification modal
-      setShowSuccessModal(true);
-    } catch (err: any) {
-      console.warn("Fallo temporal en red, guardando localmente:", err);
-      // Fallback: save to local storage and show success modal
+      // 3. Documento unificado para Firestore
+      const userDocData = {
+        id: userUid,
+        uid: userUid,
+        name: cleanName,
+        nombre: cleanName,
+        fullName: cleanName,
+        displayName: cleanName,
+        email: cleanEmail,
+        correo: cleanEmail,
+        phone: cleanPhone,
+        telefono: cleanPhone,
+        role: formData.role,
+        rol: formData.role,
+        tipo: formData.role,
+        termsAccepted: true,
+        source: "web_registrofrutigo",
+        createdAt: new Date().toISOString(),
+        registered_at: new Date().toISOString(),
+        fechaRegistro: new Date().toISOString(),
+        status: "Activo",
+        estatus: "activo",
+        documents_submitted: formData.role === "cliente"
+      };
+
+      // 4. Guardar en Firestore (en colecciones 'users', 'usuarios' y 'app_users')
+      const targetDatabases = [defaultDb];
+      if (db && db !== defaultDb) {
+        targetDatabases.push(db);
+      }
+
+      for (const targetDb of targetDatabases) {
+        for (const colName of ["users", "usuarios", "app_users"]) {
+          try {
+            await setDoc(doc(targetDb, colName, userUid), userDocData, { merge: true });
+          } catch (fsErr) {
+            console.warn(`Firestore write warning (${colName}):`, fsErr);
+          }
+        }
+      }
+
+      // 5. Notificar al backend local para mantener sincronizados registros locales
+      try {
+        await fetch("/api/app-users/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...userDocData,
+            password: formData.password
+          })
+        });
+      } catch (apiErr) {
+        console.warn("Backend local sync:", apiErr);
+      }
+
+      // 6. Respaldo en localStorage
       try {
         const localRegistrations = JSON.parse(
           localStorage.getItem("frutigo_registrations") || "[]"
         );
-        localRegistrations.push({
-          name: formData.name.trim(),
-          email: formData.email.trim().toLowerCase(),
-          phone: formData.phone.trim(),
-          role: formData.role,
-          createdAt: new Date().toISOString()
-        });
-        localStorage.setItem(
-          "frutigo_registrations",
-          JSON.stringify(localRegistrations)
-        );
+        localRegistrations.unshift(userDocData);
+        localStorage.setItem("frutigo_registrations", JSON.stringify(localRegistrations.slice(0, 50)));
       } catch (e) {}
 
+      // Éxito: abrir modal de felicitaciones
       setShowSuccessModal(true);
+    } catch (err: any) {
+      console.error("Error en createUserWithEmailAndPassword:", err);
+      let friendlyMessage = "Ocurrió un error al registrar la cuenta en Firebase. Por favor, intenta de nuevo.";
+
+      if (err?.code === "auth/email-already-in-use") {
+        friendlyMessage = "Este correo electrónico ya está registrado en Firebase Authentication. Si ya tienes una cuenta, abre la app de Fruti Go e inicia sesión, o utiliza un correo distinto.";
+      } else if (err?.code === "auth/invalid-email") {
+        friendlyMessage = "El formato del correo electrónico ingresado no es válido.";
+      } else if (err?.code === "auth/weak-password") {
+        friendlyMessage = "La contraseña es muy débil. Debe tener al menos 6 caracteres (se recomienda combinar letras y números).";
+      } else if (err?.code === "auth/operation-not-allowed") {
+        friendlyMessage = "El proveedor de Correo/Contraseña no está habilitado en Firebase Authentication. Por favor, actívalo en la consola de Firebase en 'Sign-in method'.";
+      } else if (err?.code === "auth/network-request-failed") {
+        friendlyMessage = "Error de red al conectar con Firebase Authentication. Por favor, revisa tu conexión a internet.";
+      } else if (err?.code === "auth/too-many-requests") {
+        friendlyMessage = "Se han realizado demasiados intentos fallidos. Por seguridad, espera unos momentos antes de volver a intentar.";
+      } else if (err?.message) {
+        friendlyMessage = err.message;
+      }
+
+      setErrorMsg(friendlyMessage);
     } finally {
       setIsLoading(false);
     }

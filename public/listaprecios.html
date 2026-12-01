@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- 1. Favicons Oficiales Fruti Go -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- 2. Optimización SEO e Indexación Directa -->
+  <title>Lista Oficial de Precios y Tarifas | Fruti Go Zapopan y Guadalajara</title>
+  <meta name="description" content="Lista oficial y actualizada de precios al mayoreo de frutas y verduras frescas en Guadalajara y Zapopan, tarifas de transporte y fletes Fruti Go Driver 0% comisión. Descarga en PDF oficial." />
+  <meta name="keywords" content="lista de precios frutas y verduras guadalajara, precios mercado de abastos zapopan, lista de precios mayoreo frutigo, tarifas fletes guadalajara, fletes ligeros zapopan, taxi pet tarifa guadalajara, transporte sin comision jalisco, descargar lista de precios pdf" />
+  <meta name="author" content="FrutiGo Technologies & FrutiGo Logistics" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+  <!-- 3. Canonical URL -->
+  <link rel="canonical" href="https://frutigo.com.mx/listaprecios" />
+  <link rel="alternate" href="https://frutigo.com.mx/listaprecios" hreflang="es-MX" />
+
+  <!-- 4. OpenGraph / Redes Sociales -->
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fruti Go - Precios Oficiales" />
+  <meta property="og:title" content="Lista Oficial de Precios y Tarifas | Fruti Go Zapopan y Guadalajara" />
+  <meta property="og:description" content="Consulta y descarga la lista oficial de precios al mayoreo de frutas, verduras y tarifas de logística Fruti Go. Actualizada al día con descarga directa en PDF." />
+  <meta property="og:url" content="https://frutigo.com.mx/listaprecios" />
+  <meta property="og:image" content="https://frutigo.com.mx/logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lista Oficial de Precios y Tarifas Fruti Go" />
+
+  <!-- 5. Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lista Oficial de Precios y Tarifas | Fruti Go" />
+  <meta name="twitter:description" content="Precios al mayoreo de frutas, verduras y transporte sin comisión en Zapopan y Guadalajara. Descarga en PDF." />
+  <meta name="twitter:image" content="https://frutigo.com.mx/logo.png" />
+
+  <!-- 6. Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#0D7A3F',
+              'green-dark': '#084C27',
+              'green-light': '#10B981',
+              yellow: '#FABF08',
+              orange: '#EA580C',
+              dark: '#0F172A',
+              surface: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- jsPDF & QRCode CDN for standalone direct PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+  <!-- 7. Datos Estructurados Schema.org JSON-LD para Indexación de Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://frutigo.com.mx/listaprecios#webpage",
+        "url": "https://frutigo.com.mx/listaprecios",
+        "name": "Lista Oficial de Precios y Tarifas Fruti Go",
+        "description": "Precios vigentes al mayoreo para frutas, verduras, abarrotes y tarifas de transporte logístico en Zapopan y Guadalajara.",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://frutigo.com.mx"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Lista de Precios",
+              "item": "https://frutigo.com.mx/listaprecios"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": "https://frutigo.com.mx/listaprecios#catalog",
+        "name": "Catálogo y Lista de Precios Fruti Go",
+        "url": "https://frutigo.com.mx/listaprecios",
+        "numberOfItems": 20,
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Aguacate Hass Calidad Exportación",
+              "description": "Caja con 10 Kg de aguacate de alta consistencia para restaurantes."
+            },
+            "price": "420.00",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Jitomate Saladette de Primera",
+              "description": "Caja con 20 Kg de jitomate fresco selección."
+            },
+            "price": "320.00",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Limón Colima con Semilla",
+              "description": "Costal con 20 Kg con alto rendimiento de jugo."
+            },
+            "price": "380.00",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tarifa Taxi Local ZMG (Fruti Go Driver)",
+              "description": "Tarifa base de $35 MXN con 0% de comisión y pago en efectivo."
+            },
+            "price": "35.00",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://frutigo.com.mx/#organization",
+        "name": "FrutiGo Technologies & Logistics",
+        "url": "https://frutigo.com.mx",
+        "logo": "https://frutigo.com.mx/logo.png",
+        "telephone": "+523317093598",
+        "email": "frutigo33@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "San Rafael 2790, Col. El Campanario",
+          "addressLocality": "Zapopan / Guadalajara",
+          "addressRegion": "Jalisco",
+          "postalCode": "45234",
+          "addressCountry": "MX"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Top Notification -->
+  <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 border-b border-emerald-800/40 py-2 px-4 text-xs text-emerald-200">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Precios vigentes para Zapopan, Guadalajara y toda la ZMG • Entregas a domicilio y negocios</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-xs font-semibold">
+        <a href="tel:3317093598" class="hover:text-white transition-colors">📞 (33) 1709-3598</a>
+        <span class="text-emerald-700">|</span>
+        <span class="text-amber-400">Facturación SAT CFDI 4.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/logo.png" alt="Fruti Go Logo" class="w-10 h-10 object-contain drop-shadow" />
+        <div>
+          <span class="text-xl font-black italic tracking-tight text-white block leading-none">
+            FRUTI <span class="text-amber-400">GO</span>
+          </span>
+          <span class="text-[10px] tracking-wider uppercase text-emerald-400 font-semibold">
+            Precios & Tarifas Oficiales
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-header-pdf" onclick="triggerPdfDownload()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>Descargar PDF</span>
+        </button>
+
+        <a href="https://wa.me/523317093598?text=Hola%20Fruti%20Go,%20estoy%20viendo%20la%20lista%20de%20precios%20oficial%20en%20la%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition-all">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.808.483 3.523 1.328 5.01L2 22l5.129-1.32c1.442.787 3.09 1.235 4.902 1.235 5.536 0 10.031-4.495 10.031-10.031S17.567 2 12.031 2zm0 18.25c-1.579 0-3.057-.432-4.331-1.189l-.311-.184-3.04.783.811-2.961-.202-.321A8.217 8.217 0 013.781 12.03c0-4.55 3.7-8.25 8.25-8.25 4.55 0 8.25 3.7 8.25 8.25 0 4.55-3.7 8.25-8.25 8.25z"/></svg>
+          <span>Pedir por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative py-12 px-4 sm:px-6 bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950 border-b border-slate-800 text-center overflow-hidden">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-bold tracking-wide">
+        ✨ Edición Vigente 2026 — Actualizada al Día
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+        Lista Oficial de Precios y Tarifas Fruti Go
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed">
+        Suministro de frutas y verduras frescas al mayoreo directamente del Mercado de Abastos y tarifas transparentes de logística y transporte en la Zona Metropolitana de Guadalajara.
+      </p>
+
+      <!-- Action buttons -->
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button onclick="triggerPdfDownload()" class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-xl shadow-amber-500/20 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span id="btn-hero-text">Descargar Lista en PDF Oficial</span>
+        </button>
+
+        <a href="https://wa.me/523317093598?text=Hola%20Fruti%20Go,%20quiero%20cotizar%20un%20pedido%20de%20la%20lista%20de%20precios" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-600/20 transition-all">
+          <span>Hacer Pedido por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Search & Table Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Filter bar -->
+    <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar por producto, verdura, flete o categoría..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-4 pr-10 py-2.5 text-sm bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+        <div class="flex items-center justify-between md:justify-end gap-3 text-xs text-slate-400">
+          <span id="count-label">Cargando catálogo...</span>
+          <button onclick="triggerPdfDownload()" class="text-amber-400 hover:underline font-bold">
+            Descargar PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <!-- Injected via script -->
+      </div>
+    </div>
+
+    <!-- Items Grid Container -->
+    <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Injected via script -->
+    </div>
+
+    <!-- Conditions -->
+    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 space-y-6">
+      <h2 class="text-xl font-black text-white flex items-center gap-2">
+        📋 Condiciones Comerciales, Entregas y Pagos
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300 leading-relaxed">
+        <div>
+          <h4 class="font-bold text-emerald-400 uppercase tracking-wide mb-1">Rutas y Horarios</h4>
+          <p>Entregas diarias de 6:00 AM a 1:00 PM en Zapopan, Guadalajara, Tlaquepaque, Tonalá y Tlajomulco.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-emerald-400 uppercase tracking-wide mb-1">Formas de Pago</h4>
+          <p>Efectivo a la entrega, transferencia bancaria SPEI inmediata o tarjetas bancarias.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-emerald-400 uppercase tracking-wide mb-1">Facturación Fiscal SAT</h4>
+          <p>Emitimos factura electrónica CFDI 4.0 para personas físicas y morales con desglose de ley.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sticky Mobile Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 p-3 flex items-center gap-2">
+    <button onclick="triggerPdfDownload()" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-black text-xs bg-amber-400 text-slate-950 shadow-md">
+      <span>Descargar Lista en PDF</span>
+    </button>
+    <a href="https://wa.me/523317093598?text=Hola%20Fruti%20Go,%20deseo%20hacer%20un%20pedido%20de%20la%20lista%20de%20precios" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-emerald-600 text-white">
+      💬
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-500 space-y-2 mb-16 md:mb-0">
+    <p>© 2026 FrutiGo Technologies & FrutiGo Logistics. Todos los derechos reservados.</p>
+    <p>Dirección oficial indexable: <a href="https://frutigo.com.mx/listaprecios" class="text-amber-400 underline">frutigo.com.mx/listaprecios</a></p>
+  </footer>
+
+  <!-- Script for live data rendering, searching, and instant PDF download -->
+  <script>
+    let priceData = null;
+    let selectedCat = "TODAS";
+    let searchTerm = "";
+
+    const DEFAULT_DATA = {
+      title: "Lista Oficial de Precios y Tarifas Fruti Go",
+      subtitle: "Abastecimiento de Frutas y Verduras al Mayoreo | Logística, Fletes y Transporte Fruti Go Driver",
+      edition: "Edición Vigente 2026 — Zapopan y Guadalajara",
+      validUntil: "Precios de mayoreo sujetos a oferta diaria en Mercado de Abastos. Tarifas 0% comisión.",
+      phone: "33 1709 3598",
+      whatsapp: "523317093598",
+      email: "frutigo33@gmail.com",
+      address: "San Rafael 2790, Col. El Campanario, Zapopan / Guadalajara, Jalisco",
+      website: "https://frutigo.com.mx/listaprecios",
+      commercialNotes: "• Precios en Moneda Nacional (MXN). • Facturación CFDI 4.0 disponible. • Pedidos y cotizaciones vía WhatsApp al 33 1709 3598.",
+      items: [
+        { code: "FRU-001", name: "Aguacate Hass Calidad Exportación", category: "Frutas al Mayoreo", presentation: "Caja 10 Kg", wholesalePrice: 420, retailPrice: 48, status: "disponible", description: "Pulpado cremoso para guacamole y consumo de alto nivel.", highlight: true },
+        { code: "FRU-002", name: "Limón Colima con Semilla", category: "Frutas al Mayoreo", presentation: "Costal 20 Kg", wholesalePrice: 380, retailPrice: 22, status: "disponible", description: "Alto rendimiento de jugo con acidez ideal para cocina.", highlight: true },
+        { code: "FRU-003", name: "Plátano Tabasco Premium", category: "Frutas al Mayoreo", presentation: "Caja 18 Kg", wholesalePrice: 270, retailPrice: 18, status: "disponible", description: "Dulzura consistente y maduración controlada." },
+        { code: "FRU-004", name: "Piña Miel Esmeralda", category: "Frutas al Mayoreo", presentation: "Caja 6 Piezas", wholesalePrice: 195, retailPrice: 38, status: "disponible", description: "Calidad dulce miel seleccionada para juguerías." },
+        { code: "FRU-005", name: "Manzana Fuji / Gala Selección", category: "Frutas al Mayoreo", presentation: "Caja 19 Kg", wholesalePrice: 540, retailPrice: 32, status: "disponible", description: "Fruta firme, crujiente y dulce para ensaladas." },
+        { code: "FRU-006", name: "Naranja Valencia para Jugo", category: "Frutas al Mayoreo", presentation: "Costal 30 Kg", wholesalePrice: 360, retailPrice: 16, status: "disponible", description: "Cáscara delgada especial para extracción rápida de jugo." },
+        { code: "VER-001", name: "Jitomate Saladette de Primera", category: "Verduras al Mayoreo", presentation: "Caja 20 Kg", wholesalePrice: 320, retailPrice: 20, status: "disponible", description: "Maduración uniforme, excelente firmeza para salsas y guisados.", highlight: true },
+        { code: "VER-002", name: "Cebolla Blanca Extra", category: "Verduras al Mayoreo", presentation: "Costal 25 Kg", wholesalePrice: 290, retailPrice: 15, status: "disponible", description: "Bulbos limpios y secos de gran calibre." },
+        { code: "VER-003", name: "Papa Blanca Alpha Limpia", category: "Verduras al Mayoreo", presentation: "Costal 40 Kg", wholesalePrice: 680, retailPrice: 22, status: "disponible", description: "Ideal para freír y hervir. Sin tierra.", highlight: true },
+        { code: "VER-004", name: "Zanahoria Mediana Lavada", category: "Verduras al Mayoreo", presentation: "Costal 25 Kg", wholesalePrice: 230, retailPrice: 12, status: "disponible", description: "Zanahoria limpia y crujiente para restaurantes." },
+        { code: "LOG-001", name: "Taxi Local ZMG (Fruti Go Driver)", category: "Transporte y Logística", presentation: "Tarifa Base por Viaje", wholesalePrice: 35, retailPrice: 8.5, status: "activo", description: "Base $35 + $8.50/km. 0% comisión y ganancias directas en efectivo.", highlight: true },
+        { code: "LOG-002", name: "Viaje Foráneo Ciudad a Ciudad", category: "Transporte y Logística", presentation: "Tarifa Base Intermunicipal", wholesalePrice: 250, retailPrice: 12, status: "activo", description: "Traslados a Chapala, Tequila, Vallarta, Mazamitla y ciudades vecinas." },
+        { code: "LOG-003", name: "Flete Ligero y Mudanzas", category: "Transporte y Logística", presentation: "Camioneta Pick-Up", wholesalePrice: 350, retailPrice: 18, status: "activo", description: "Traslado de mercancías y muebles en la ZMG." },
+        { code: "LOG-004", name: "Taxi Pet (Pet Friendly)", category: "Transporte y Logística", presentation: "Servicio Especializado", wholesalePrice: 65, retailPrice: 10, status: "activo", description: "Viajes cómodos para mascotas a veterinarias y parques." },
+        { code: "CON-001", name: "Renta de Plataforma Fruti Go por Zona", category: "Concesiones", presentation: "Licencia Mensual Llave en Mano", wholesalePrice: 3500, retailPrice: 4500, status: "disponible", description: "App de clientes, panel de repartidores y geofencing por polígono satelital.", highlight: true }
+      ]
+    };
+
+    async function loadData() {
+      try {
+        const res = await fetch("/api/price-list");
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.items && data.items.length) {
+            priceData = data;
+          }
+        }
+      } catch (e) {}
+      if (!priceData) priceData = DEFAULT_DATA;
+      renderPills();
+      renderItems();
+    }
+
+    function renderPills() {
+      const cats = Array.from(new Set(priceData.items.map(i => i.category || "General")));
+      const pillsContainer = document.getElementById("category-pills");
+      let html = `<button onclick="filterCat('TODAS')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${selectedCat === 'TODAS' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'}">Todas (${priceData.items.length})</button>`;
+      cats.forEach(c => {
+        const count = priceData.items.filter(i => i.category === c).length;
+        html += `<button onclick="filterCat('${c}')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${selectedCat === c ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'}">${c} (${count})</button>`;
+      });
+      pillsContainer.innerHTML = html;
+    }
+
+    function filterCat(cat) {
+      selectedCat = cat;
+      renderPills();
+      renderItems();
+    }
+
+    function handleSearch(val) {
+      searchTerm = (val || "").toLowerCase().trim();
+      renderItems();
+    }
+
+    function renderItems() {
+      const container = document.getElementById("items-grid");
+      const countLabel = document.getElementById("count-label");
+      
+      const filtered = priceData.items.filter(item => {
+        const matchCat = selectedCat === "TODAS" || item.category === selectedCat;
+        const matchSearch = !searchTerm ||
+          (item.name && item.name.toLowerCase().includes(searchTerm)) ||
+          (item.code && item.code.toLowerCase().includes(searchTerm)) ||
+          (item.description && item.description.toLowerCase().includes(searchTerm));
+        return matchCat && matchSearch;
+      });
+
+      countLabel.textContent = `${filtered.length} ítems disponibles`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">No se encontraron ítems para "${searchTerm}".</div>`;
+        return;
+      }
+
+      let html = "";
+      filtered.forEach(item => {
+        const priceStr = item.wholesalePrice > 0 ? `$${item.wholesalePrice.toLocaleString('es-MX', {minimumFractionDigits: 2})} MXN` : "0% Comisión";
+        const retailStr = item.retailPrice ? `Menudeo: $${item.retailPrice.toLocaleString('es-MX', {minimumFractionDigits: 2})}` : "";
+        const badgeColor = (item.status === 'disponible' || item.status === 'activo') ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300';
+        const badgeText = item.status === 'disponible' ? 'Disponible' : item.status === 'activo' ? 'Activo' : 'Temporada';
+        const highlightBadge = item.highlight ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">★ Destacado</span>` : '';
+
+        html += `
+          <div class="bg-slate-800/70 border border-slate-700/80 hover:border-emerald-500/50 rounded-2xl p-5 shadow-lg flex flex-col justify-between transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-900 text-slate-400">${item.code || 'FRUTIGO'}</span>
+                <div class="flex items-center gap-1.5">
+                  ${highlightBadge}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${badgeText}</span>
+                </div>
+              </div>
+              <h3 class="font-extrabold text-base text-white">${item.name}</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">${item.description || ''}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-700/60 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-[10px] uppercase text-slate-400 block">Presentación</span>
+                  <span class="text-xs font-semibold text-slate-200">${item.presentation || item.unit || 'Unidad'}</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] uppercase text-emerald-400 font-bold block">Precio Mayoreo</span>
+                  <span class="text-xl font-black text-emerald-400">${priceStr}</span>
+                  <div class="text-[10px] text-slate-400">${retailStr}</div>
+                </div>
+              </div>
+              <a href="https://wa.me/523317093598?text=Hola%20Fruti%20Go,%20quiero%20pedir:%20${encodeURIComponent(item.name)}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-700/60 hover:bg-emerald-600 text-slate-200 hover:text-white font-bold text-xs transition-colors">
+                💬 Cotizar / Pedir este ítem
+              </a>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    async function triggerPdfDownload() {
+      const btnText = document.getElementById("btn-hero-text");
+      if (btnText) btnText.textContent = "Generando PDF...";
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        const data = priceData || DEFAULT_DATA;
+        const pageWidth = 210;
+        const margin = 14;
+        const contentWidth = pageWidth - margin * 2;
+        let currentY = 14;
+
+        // Header
+        doc.setFillColor(13, 122, 63);
+        doc.rect(margin, currentY, contentWidth, 34, "F");
+        doc.setFillColor(250, 191, 8);
+        doc.rect(margin, currentY + 34, contentWidth, 2, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(20);
+        doc.text("FRUTI GO", margin + 6, currentY + 12);
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+        doc.text("INFRAESTRUCTURA LOGÍSTICA & ABASTECIMIENTO MAYORISTA", margin + 6, currentY + 18);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(250, 191, 8);
+        doc.text("LISTA OFICIAL DE PRECIOS Y TARIFAS VIGENTES", margin + 6, currentY + 26);
+
+        // Header Contact
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(240, 253, 244);
+        doc.text(`WhatsApp: +52 33 1709 3598`, pageWidth - margin - 6, currentY + 10, { align: "right" });
+        doc.text(`Email: frutigo33@gmail.com`, pageWidth - margin - 6, currentY + 15, { align: "right" });
+        doc.text(`Web: frutigo.com.mx/listaprecios`, pageWidth - margin - 6, currentY + 20, { align: "right" });
+        doc.text(`Zapopan y Guadalajara, Jalisco`, pageWidth - margin - 6, currentY + 25, { align: "right" });
+
+        currentY += 44;
+
+        // Info box
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(226, 232, 240);
+        doc.roundedRect(margin, currentY, contentWidth, 20, 2, 2, "FD");
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.text("EDICIÓN:", margin + 5, currentY + 6);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(71, 85, 105);
+        doc.text(data.edition || "Vigente 2026", margin + 28, currentY + 6);
+
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.text("COBERTURA:", margin + 5, currentY + 12);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(71, 85, 105);
+        doc.text("Zapopan, Guadalajara, Tlaquepaque, Tonalá, Tlajomulco y Foráneos", margin + 28, currentY + 12);
+
+        currentY += 25;
+
+        // Group by category
+        const cats = {};
+        data.items.forEach(it => {
+          const c = it.category || "General";
+          if (!cats[c]) cats[c] = [];
+          cats[c].push(it);
+        });
+
+        Object.keys(cats).forEach(catName => {
+          if (currentY > 250) {
+            doc.addPage();
+            currentY = 16;
+          }
+
+          // Cat banner
+          doc.setFillColor(236, 253, 245);
+          doc.setDrawColor(16, 185, 129);
+          doc.roundedRect(margin, currentY, contentWidth, 7, 1, 1, "FD");
+          doc.setTextColor(6, 78, 59);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.text(`▸ ${catName.toUpperCase()}`, margin + 4, currentY + 5);
+          currentY += 9;
+
+          // Table Header
+          doc.setFillColor(241, 245, 249);
+          doc.rect(margin, currentY, contentWidth, 6, "F");
+          doc.setTextColor(15, 23, 42);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.5);
+          doc.text("CLAVE", margin + 3, currentY + 4.5);
+          doc.text("DESCRIPCIÓN / PRODUCTO", margin + 22, currentY + 4.5);
+          doc.text("PRESENTACIÓN", margin + 98, currentY + 4.5);
+          doc.text("MAYOREO / TARIFA", margin + 130, currentY + 4.5);
+          doc.text("MENUDEO", margin + 160, currentY + 4.5);
+          currentY += 7;
+
+          cats[catName].forEach((item, idx) => {
+            if (currentY > 270) {
+              doc.addPage();
+              currentY = 16;
+            }
+
+            if (idx % 2 === 1) {
+              doc.setFillColor(248, 250, 252);
+              doc.rect(margin, currentY, contentWidth, 8, "F");
+            }
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(7.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text(item.code || `FG-${idx + 1}`, margin + 3, currentY + 5);
+
+            doc.setTextColor(15, 23, 42);
+            doc.setFont("helvetica", "bold");
+            doc.text(item.name.substring(0, 42), margin + 22, currentY + 5);
+
+            doc.setTextColor(51, 65, 85);
+            doc.setFont("helvetica", "normal");
+            doc.text(item.presentation || item.unit || "", margin + 98, currentY + 5);
+
+            doc.setTextColor(13, 122, 63);
+            doc.setFont("helvetica", "bold");
+            const prStr = item.wholesalePrice > 0 ? `$${item.wholesalePrice.toFixed(2)} MXN` : "0% Comisión";
+            doc.text(prStr, margin + 130, currentY + 5);
+
+            doc.setTextColor(71, 85, 105);
+            doc.setFont("helvetica", "normal");
+            const retStr = item.retailPrice ? `$${item.retailPrice.toFixed(2)}` : "—";
+            doc.text(retStr, margin + 160, currentY + 5);
+
+            currentY += 8;
+          });
+
+          currentY += 4;
+        });
+
+        // Footers
+        const total = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= total; p++) {
+          doc.setPage(p);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.setTextColor(100, 116, 139);
+          doc.text("Fruti Go Technologies • frutigo.com.mx/listaprecios • WhatsApp: 33 1709 3598", margin, 290);
+          doc.text(`Página ${p} de ${total}`, pageWidth - margin, 290, { align: "right" });
+        }
+
+        doc.save("Lista_de_Precios_FrutiGo.pdf");
+      } catch (err) {
+        console.error("PDF download error:", err);
+        alert("Descargando archivo...");
+      } finally {
+        if (btnText) btnText.textContent = "Descargar Lista en PDF Oficial";
+      }
+    }
+
+    // Auto initialize on DOM ready
+    document.addEventListener("DOMContentLoaded", loadData);
+  </script>
+</body>
+</html>

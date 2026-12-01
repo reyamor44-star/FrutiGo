@@ -150,5 +150,19 @@
     "faq2Answer": "En la sección de perfil de conductor encontrarás tu billetera digital. Para tener saldo activo, puedes hacer una transferencia electrónica SPEI desde tu celular o hacer un depósito manual en efectivo en tiendas o bancos autorizados.",
     "faq3Question": "¿Cómo recibo el pago de los traslados Pet Friendly?",
     "faq3Answer": "El usuario te paga directamente en efectivo al concluir el traslado, asegurando disponibilidad inmediata de tu dinero sin esperas bancarias."
+  },
+  "proveedor": {
+    "id": "proveedor",
+    "path": "/proveedor",
+    "url": "https://frutigo.com.mx/proveedor",
+    "filename": "proveedor.html",
+    "name": "5. Suministro B2B Mayoreo (Restaurantes y Hoteles)",
+    "icon": "🥑",
+    "themeColor": "#0D7A3F",
+    "title": "Proveedor de Frutas y Verduras al Mayoreo | Fruti Go",
+    "metaDescription": "Suministro de frutas y verduras frescas al mayoreo para restaurantes, hoteles y comedores en Zapopan y Guadalajara. Calidad de selección y entrega puntual.",
+    "keywords": "proveedor frutas y verduras mayoreo Guadalajara, distribuidora de verduras Zapopan, frutas mayoreo restaurantes ZMG, proveedores hoteles Guadalajara, frutas y verduras frescas mayoreo Zapopan, Fruti Go B2B",
+    "whatsappPhone": "+523317093598",
+    "whatsappPretext": "Hola Fruti Go, deseo cotizar suministro de frutas y verduras al mayoreo para mi restaurante/negocio"
   }
 }

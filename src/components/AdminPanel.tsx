@@ -53,6 +53,7 @@ import { FounderProfileCard, FounderData, DEFAULT_FOUNDER_DATA } from "./Founder
 import AdminFundadorMedia from "./AdminFundadorMedia";
 import AdminUsuariosFirestore from "./AdminUsuariosFirestore";
 import AdminLandingPages from "./AdminLandingPages";
+import { AdminPriceList } from "./AdminPriceList";
 import { compressImageFile } from "../utils/imageCompressor";
 
 interface AdminPanelProps {
@@ -100,7 +101,7 @@ export default function AdminPanel({
   const [loginError, setLoginError] = useState<string | null>(null);
 
   // Navigation Tabs inside Admin
-  const [activeTab, setActiveTab] = useState<"banner" | "products" | "bulk-upload" | "logo" | "openpay" | "pdf" | "orders" | "sat" | "clients" | "usuarios-firestore" | "desarrollador" | "fundador-media" | "landing-pages">((): any => {
+  const [activeTab, setActiveTab] = useState<"banner" | "products" | "bulk-upload" | "logo" | "openpay" | "pdf" | "orders" | "sat" | "clients" | "usuarios-firestore" | "desarrollador" | "fundador-media" | "landing-pages" | "listaprecios">((): any => {
     if (typeof window !== "undefined") {
       try {
         const saved = localStorage.getItem("fg_admin_tab");
@@ -1471,6 +1472,21 @@ export default function AdminPanel({
             <span className="flex items-center gap-1.5">
               <span>Páginas SEO Google (4 URLs)</span>
               <span className="px-1.5 py-0.5 bg-brand-yellow text-zinc-950 rounded-full text-[10px] font-black">4</span>
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("listaprecios")}
+            className={`flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all whitespace-nowrap ${
+              activeTab === "listaprecios"
+                ? "bg-brand-green text-white shadow-md ring-2 ring-brand-yellow/50"
+                : "text-zinc-600 hover:bg-zinc-200/60"
+            }`}
+          >
+            <FileSpreadsheet className="w-4 h-4 text-brand-yellow" />
+            <span className="flex items-center gap-1.5">
+              <span>Lista de Precios (PDF/Web)</span>
+              <span className="px-1.5 py-0.5 bg-amber-400 text-zinc-950 rounded-full text-[10px] font-black">NUEVO</span>
             </span>
           </button>
         </div>
@@ -4260,6 +4276,11 @@ export default function AdminPanel({
           {/* TAB 13: PÁGINAS SEO GOOGLE (4 URLS) */}
           {activeTab === "landing-pages" && (
             <AdminLandingPages adminPassword={password} />
+          )}
+
+          {/* TAB 14: LISTA DE PRECIOS OFICIAL (PDF / WEB) */}
+          {activeTab === "listaprecios" && (
+            <AdminPriceList adminPassword={password} onSavedNotify={showToast} />
           )}
         </div>
       </div>

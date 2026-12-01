@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Página no encontrada | FuGo</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/favicon.png">
+  <meta property="og:image" content="https://frutigo.com.mx/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fugo: {
+              charcoal: '#1F2328',
+              'charcoal-hover': '#373D45',
+              slate: '#373D45',
+              capsule: '#121417',
+              gold: '#F5B800',
+              'gold-bright': '#FFB800',
+              surface: '#F4F5F7',
+              border: '#E2E4E8',
+              ink: '#181A1D',
+              muted: '#3B4046'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #181A1D;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-display {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    .fugo-brand {
+      font-family: 'Kanit', system-ui, sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      padding-right: 0.08em;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .logo-capsule {
+      background-color: #000000;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+    .logo-capsule.has-uploaded-logo {
+      padding: 10px 16px;
+      background-color: #000000;
+    }
+    .logo-capsule.has-uploaded-logo .fugo-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-capsule.has-uploaded-logo .fugo-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      object-position: center;
+    }
+    @media (min-width: 640px) {
+      .logo-capsule.has-uploaded-logo .fugo-logo-img {
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-fugo-ink min-h-screen flex flex-col">
+
+  <!-- Navbar Superior -->
+  <header class="bg-white border-b border-fugo-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      <a href="index.html" data-fugo-logo-container class="logo-capsule inline-flex items-center justify-center gap-2.5 shrink-0 whitespace-nowrap" aria-label="FuGo Inicio">
+        <span class="fugo-logo-slot inline-flex items-center justify-center shrink-0" data-fugo-logo-slot>
+          <svg class="fugo-logo-default" width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#1F2328"/>
+            <path d="M18 19H46L41.5 27.5H27V33.5H39L35 41.5H27V50H18V19Z" fill="#F5B800"/>
+            <circle cx="44.5" cy="44.5" r="5.5" fill="#E5E7EB"/>
+          </svg>
+          <img class="fugo-logo-img hidden h-[44px] sm:h-[48px] w-auto max-w-[210px] object-contain object-center" alt="Logotipo oficial FuGo" referrerpolicy="no-referrer" />
+        </span>
+        <span class="fugo-wordmark fugo-brand text-2xl sm:text-[26px] tracking-tight text-white">FuGo</span>
+      </a>
+
+      <nav class="flex items-center gap-5 text-sm font-semibold text-fugo-muted">
+        <a href="terminos.html" class="hover:text-fugo-charcoal whitespace-nowrap">Términos</a>
+        <a href="privacidad.html" class="hover:text-fugo-charcoal whitespace-nowrap">Privacidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido 404 -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-16">
+    <div class="max-w-lg w-full rounded-2xl bg-fugo-surface border border-fugo-border p-8 sm:p-10 text-center space-y-6">
+      <div class="inline-flex items-center justify-center px-3.5 py-1 rounded-md border border-fugo-gold bg-[#FFF9E6] text-[#7A5B00] text-xs font-bold tracking-wider uppercase tabular-nums">
+        Error 404
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-fugo-charcoal tracking-tight">
+        Ruta no encontrada
+      </h1>
+
+      <p class="text-[16px] sm:text-[17px] text-fugo-muted leading-[1.6]">
+        La dirección que buscas no existe o fue movida. Regresa a la portada principal de FuGo para consultar nuestros servicios, Términos o Aviso de Privacidad.
+      </p>
+
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href="index.html"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-fugo-charcoal hover:bg-fugo-charcoal-hover text-white font-semibold text-sm transition-colors whitespace-nowrap"
+        >
+          <span>Ir a la portada de <span class="fugo-brand">FuGo</span></span>
+        </a>
+        <a
+          href="terminos.html"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-xl border border-fugo-border bg-white hover:bg-fugo-surface text-fugo-charcoal font-semibold text-sm transition-colors whitespace-nowrap"
+        >
+          Términos y Condiciones
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Discreto -->
+  <footer class="bg-white border-t border-fugo-border py-6 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[15px] text-fugo-muted leading-[1.6]">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+        <a href="index.html" data-fugo-logo-container class="logo-capsule inline-flex items-center justify-center gap-2 shrink-0" aria-label="FuGo Inicio">
+          <span class="fugo-logo-slot inline-flex items-center justify-center shrink-0" data-fugo-logo-slot>
+            <svg class="fugo-logo-default" width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#1F2328"/>
+              <path d="M18 19H46L41.5 27.5H27V33.5H39L35 41.5H27V50H18V19Z" fill="#F5B800"/>
+              <circle cx="44.5" cy="44.5" r="5.5" fill="#E5E7EB"/>
+            </svg>
+            <img class="fugo-logo-img hidden h-[44px] sm:h-[48px] w-auto max-w-[200px] object-contain object-center" alt="Logotipo oficial FuGo" referrerpolicy="no-referrer" />
+          </span>
+          <span class="fugo-wordmark fugo-brand text-xl tracking-tight text-white">FuGo</span>
+        </a>
+        <span>© 2026 FuGo (abreviatura comercial de FrutiGo) · Dominio oficial: <a href="https://frutigo.com.mx" class="underline hover:text-fugo-charcoal">https://frutigo.com.mx</a> · Titular: Alberto Reyes Sandoval.</span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a data-fugo-correo href="mailto:frutigo33@gmail.com" class="hover:text-fugo-charcoal whitespace-nowrap">frutigo33@gmail.com</a>
+        <a href="admin.html" class="inline-flex items-center justify-center px-3.5 py-2 min-h-[44px] rounded-xl border border-fugo-border bg-fugo-surface hover:border-fugo-charcoal hover:bg-white text-fugo-charcoal font-semibold text-[15px] transition-colors whitespace-nowrap shrink-0">⚙️ Panel Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sincronización Logo y Correo desde Firestore -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCm1EUlxSpq6doLX6BeYS6g2WoIs3_fots",
+      authDomain: "frutigo3.firebaseapp.com",
+      projectId: "frutigo3",
+      storageBucket: "frutigo3.firebasestorage.app",
+      messagingSenderId: "239107098556",
+      appId: "1:239107098556:web:d2887637bb2ff100200db9",
+      measurementId: "G-SV2WM3V74X"
+    };
+    const FIRESTORE_DATABASE_ID = "ai-studio-frutigolegal-e24f3e6d-e4ee-4427-b37c-c816732f16a6";
+    const LOGO_CACHE_KEY = "fugo_logo_url_cache";
+
+    function renderLogo(logoUrl) {
+      const cleanUrl = typeof logoUrl === "string" ? logoUrl.trim() : "";
+      document.querySelectorAll(".fugo-logo-slot, [data-fugo-logo-slot]").forEach((slot) => {
+        const svgEl = slot.querySelector(".fugo-logo-default");
+        const imgEl = slot.querySelector(".fugo-logo-img");
+        const container = slot.closest("[data-fugo-logo-container], .logo-capsule") || slot.parentElement;
+        const wordmarkEl = container ? container.querySelector(".fugo-wordmark") : null;
+        if (!svgEl || !imgEl) return;
+
+        const showUploaded = () => {
+          svgEl.classList.add("hidden");
+          svgEl.style.display = "none";
+          if (wordmarkEl) {
+            wordmarkEl.classList.add("hidden");
+            wordmarkEl.style.display = "none";
+          }
+          if (container) container.classList.add("has-uploaded-logo");
+          imgEl.style.objectFit = "contain";
+          imgEl.style.transform = "";
+          imgEl.classList.remove("hidden");
+          imgEl.style.display = "block";
+        };
+
+        const showFallback = () => {
+          if (container) container.classList.remove("has-uploaded-logo");
+          imgEl.classList.add("hidden");
+          imgEl.style.display = "none";
+          imgEl.style.transform = "";
+          imgEl.removeAttribute("src");
+          svgEl.classList.remove("hidden");
+          svgEl.style.display = "";
+          if (wordmarkEl) {
+            wordmarkEl.classList.remove("hidden");
+            wordmarkEl.style.display = "";
+          }
+        };
+
+        if (cleanUrl) {
+          imgEl.onload = showUploaded;
+          imgEl.onerror = showFallback;
+          if (imgEl.getAttribute("src") !== cleanUrl) {
+            imgEl.setAttribute("src", cleanUrl);
+          }
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            showUploaded();
+          }
+        } else {
+          imgEl.onload = null;
+          imgEl.onerror = null;
+          showFallback();
+        }
+      });
+    }
+
+    try {
+      const cachedLogo = localStorage.getItem(LOGO_CACHE_KEY);
+      if (cachedLogo) renderLogo(cachedLogo);
+    } catch {}
+
+    try {
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+      onSnapshot(doc(db, "web_config", "general"), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data() || {};
+        const logoUrl = (data.logoUrl || "").trim();
+        try {
+          if (logoUrl) localStorage.setItem(LOGO_CACHE_KEY, logoUrl);
+          else localStorage.removeItem(LOGO_CACHE_KEY);
+        } catch {}
+        renderLogo(logoUrl);
+        const correo = (data.correoSoporte || "frutigo33@gmail.com").trim();
+        document.querySelectorAll("[data-fugo-correo]").forEach((el) => {
+          el.textContent = correo;
+          el.setAttribute("href", "mailto:" + correo);
+        });
+      });
+    } catch (e) {}
+  </script>
+</body>
+</html>

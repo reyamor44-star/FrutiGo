@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Panel de Administración | FuGo</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/favicon.png">
+  <meta property="og:image" content="https://frutigo.com.mx/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Kanit:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fugo: {
+              charcoal: '#1F2328',
+              'charcoal-hover': '#373D45',
+              slate: '#373D45',
+              capsule: '#121417',
+              gold: '#F5B800',
+              'gold-bright': '#FFB800',
+              surface: '#F4F5F7',
+              border: '#E2E4E8',
+              ink: '#181A1D',
+              muted: '#23272D'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #181A1D;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    .fugo-brand {
+      font-family: 'Kanit', system-ui, sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      padding-right: 0.08em;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .logo-capsule {
+      background-color: #000000;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+    [data-fugo-logo-container].has-uploaded-logo {
+      padding: 10px 16px;
+      background-color: #000000;
+      border-radius: 10px;
+    }
+    [data-fugo-logo-container].has-uploaded-logo .fugo-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-fugo-logo-container].has-uploaded-logo .fugo-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      object-position: center;
+    }
+    @media (min-width: 640px) {
+      [data-fugo-logo-container].has-uploaded-logo .fugo-logo-img {
+        height: 48px;
+      }
+    }
+    .legal-prose h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1F2328;
+      margin-top: 1.75rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #E2E4E8;
+    }
+    .legal-prose h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1F2328;
+      margin-top: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .legal-prose p {
+      color: #23272D;
+      font-weight: 500;
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+      font-size: 16px;
+    }
+    .legal-prose ul, .legal-prose ol {
+      margin: 0.65rem 0 1.1rem 1.25rem;
+      color: #23272D;
+      font-weight: 500;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    .legal-prose ul { list-style-type: disc; }
+    .legal-prose ol { list-style-type: decimal; }
+    .legal-prose li { margin-bottom: 0.4rem; }
+    .legal-prose strong, .legal-prose b { color: #1F2328; font-weight: 700; }
+
+    .dropzone-active {
+      border-color: #1F2328 !important;
+      background-color: #EAECEF !important;
+    }
+  </style>
+</head>
+<body class="bg-white text-fugo-ink min-h-screen flex flex-col">
+
+  <!-- ESTADO 1: Acceso con Contraseña Única (Sin login externo) -->
+  <div id="auth-gate" class="flex-1 flex items-center justify-center px-4 py-12 bg-fugo-surface">
+    <div class="max-w-md w-full bg-white rounded-2xl border border-fugo-border p-8 space-y-6">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" data-fugo-logo-container class="logo-capsule inline-flex items-center justify-center gap-2.5 shrink-0" aria-label="FuGo Inicio">
+          <span class="fugo-logo-slot inline-flex items-center justify-center shrink-0" data-fugo-logo-slot>
+            <svg class="fugo-logo-default" width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#1F2328"/>
+              <path d="M18 19H46L41.5 27.5H27V33.5H39L35 41.5H27V50H18V19Z" fill="#F5B800"/>
+              <circle cx="44.5" cy="44.5" r="5.5" fill="#E5E7EB"/>
+            </svg>
+            <img class="fugo-logo-img hidden h-[44px] sm:h-[48px] w-auto max-w-[210px] object-contain object-center" alt="Logotipo oficial FuGo" referrerpolicy="no-referrer" />
+          </span>
+          <span class="fugo-wordmark fugo-brand text-2xl tracking-tight text-white">FuGo</span>
+        </a>
+        <span class="text-[15px] font-semibold text-fugo-muted">Panel Admin</span>
+      </div>
+
+      <div class="space-y-1.5">
+        <h1 class="font-display text-2xl font-bold text-fugo-charcoal">Acceso de Administración <span class="fugo-brand">FuGo</span></h1>
+        <p class="text-[16px] text-fugo-muted leading-[1.6]">
+          Ingresa la contraseña de administrador para gestionar el logotipo oficial, datos de contacto, documentos legales y seguridad.
+        </p>
+      </div>
+
+      <!-- Aviso de Error de Acceso -->
+      <div id="auth-error-box" class="hidden rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900 space-y-1">
+        <p class="font-bold">Contraseña incorrecta</p>
+        <p id="auth-error-msg" class="text-xs leading-relaxed"></p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="input-admin-password" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+            Contraseña de Administrador
+          </label>
+          <div class="relative">
+            <input
+              id="input-admin-password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Ingresa tu contraseña"
+              class="w-full px-3.5 py-3 pr-12 rounded-xl border border-fugo-border bg-white text-sm text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+            />
+            <button
+              id="btn-toggle-login-pass"
+              type="button"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-semibold text-fugo-muted hover:text-fugo-charcoal cursor-pointer"
+              aria-label="Mostrar u ocultar contraseña"
+            >
+              Ver
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="btn-password-login"
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] rounded-xl bg-fugo-charcoal hover:bg-fugo-charcoal-hover text-white font-semibold text-sm transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-fugo-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+          </svg>
+          <span id="btn-login-label">Ingresar al Panel</span>
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-fugo-border flex flex-wrap items-center justify-between gap-2 text-[15px] text-fugo-muted leading-[1.6]">
+        <a href="index.html" class="hover:text-fugo-charcoal font-medium">← Volver al sitio público</a>
+        <span>FrutiGo · https://frutigo.com.mx</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTADO 2: Panel Administrativo Desbloqueado -->
+  <div id="admin-workspace" class="hidden flex-1 flex flex-col">
+    <!-- Barra Superior -->
+    <header class="sticky top-0 z-40 bg-white border-b border-fugo-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="index.html" data-fugo-logo-container class="logo-capsule inline-flex items-center justify-center gap-2.5 shrink-0" aria-label="FuGo Inicio">
+            <span id="header-logo-slot" class="fugo-logo-slot inline-flex items-center justify-center shrink-0" data-fugo-logo-slot>
+              <svg class="fugo-logo-default" width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="64" height="64" rx="14" fill="#1F2328"/>
+                <path d="M18 19H46L41.5 27.5H27V33.5H39L35 41.5H27V50H18V19Z" fill="#F5B800"/>
+                <circle cx="44.5" cy="44.5" r="5.5" fill="#E5E7EB"/>
+              </svg>
+              <img class="fugo-logo-img hidden h-[44px] sm:h-[48px] w-auto max-w-[210px] object-contain object-center" alt="Logotipo oficial FuGo" referrerpolicy="no-referrer" />
+            </span>
+            <span class="fugo-wordmark fugo-brand text-2xl tracking-tight text-white">FuGo</span>
+          </a>
+          <div class="hidden sm:flex items-center gap-2 text-sm truncate">
+            <span class="text-fugo-border">/</span>
+            <span class="font-semibold text-fugo-muted truncate">Panel Administrativo</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <a
+            href="index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-lg border border-fugo-border text-xs sm:text-sm font-semibold text-fugo-charcoal hover:bg-fugo-surface transition-colors whitespace-nowrap"
+          >
+            Ver sitio público
+          </a>
+          <button
+            id="btn-logout"
+            type="button"
+            class="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-lg border border-fugo-border text-xs sm:text-sm font-semibold text-fugo-muted hover:text-red-700 hover:border-red-200 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Bloquear panel
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <!-- Encabezado y Botón Principal Guardar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-fugo-border">
+        <div class="space-y-1">
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-fugo-charcoal tracking-tight">
+            Configuración Web, Logotipo y Legales
+          </h1>
+          <p class="text-[16px] text-fugo-muted leading-[1.6]">
+            Los cambios publicados se sincronizan en tiempo real con <span class="font-mono text-sm bg-fugo-surface px-1.5 py-0.5 rounded border border-fugo-border">web_config/general</span> en Firestore.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="btn-publish"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-fugo-charcoal hover:bg-fugo-charcoal-hover text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <svg class="w-4 h-4 text-fugo-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="btn-publish-label">Guardar y Publicar Cambios</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Notificación de Estado (Éxito / Error) -->
+      <div id="status-banner" class="hidden rounded-xl border p-4 text-sm flex items-center justify-between gap-4">
+        <span id="status-banner-text" class="font-medium"></span>
+        <button id="status-banner-close" type="button" class="text-xs font-bold underline cursor-pointer shrink-0">Cerrar</button>
+      </div>
+
+      <!-- Navegación por Pestañas (3 Pestañas) -->
+      <div class="flex flex-wrap items-center gap-1 p-1.5 bg-fugo-surface border border-fugo-border rounded-xl" role="tablist" aria-label="Secciones del editor">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="identidad"
+          class="tab-btn flex-1 min-w-[200px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap bg-white text-fugo-charcoal border border-fugo-border shadow-xs"
+        >
+          1. Identidad, Logotipo y Contacto
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="terminos"
+          class="tab-btn flex-1 min-w-[200px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap text-fugo-muted hover:text-fugo-charcoal"
+        >
+          2. Editor de Términos y Condiciones
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="privacidad"
+          class="tab-btn flex-1 min-w-[200px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap text-fugo-muted hover:text-fugo-charcoal"
+        >
+          3. Editor de Aviso de Privacidad
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: Identidad, Logotipo y Contacto -->
+      <section id="panel-identidad" class="tab-panel space-y-8">
+        <!-- Bloque Cargador de Logotipo Oficial -->
+        <div class="rounded-2xl bg-fugo-surface border border-fugo-border p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-fugo-border pb-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-fugo-charcoal">Logotipo Oficial de <span class="fugo-brand">FuGo</span></h2>
+              <p class="text-[16px] text-fugo-muted leading-[1.6] mt-0.5">
+                Sube una imagen PNG, JPG, SVG o WEBP. Se optimiza automáticamente a un máximo de <span class="tabular-nums">400px</span> de ancho para guardarse directo en Firestore y actualizarse en todo el sitio.
+              </p>
+            </div>
+            <button
+              id="btn-reset-logo"
+              type="button"
+              class="inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-lg border border-fugo-border bg-white hover:bg-fugo-surface text-xs sm:text-sm font-semibold text-fugo-charcoal transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Restaurar emblema predeterminado
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Zona Drag & Drop + URL -->
+            <div class="lg:col-span-6 space-y-4">
+              <label
+                id="logo-dropzone"
+                for="logo-file-input"
+                class="flex flex-col items-center justify-center text-center rounded-xl border-2 border-dashed border-fugo-border bg-white p-8 cursor-pointer hover:border-fugo-charcoal transition-colors"
+              >
+                <svg class="w-9 h-9 text-fugo-charcoal mb-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                </svg>
+                <span class="text-sm font-bold text-fugo-charcoal">Haz clic para seleccionar o arrastra tu logotipo aquí</span>
+                <span class="text-xs text-fugo-muted mt-1">Formatos admitidos: PNG, JPG, SVG o WEBP (máx. 400px de ancho)</span>
+                <input
+                  id="logo-file-input"
+                  type="file"
+                  accept="image/png,image/jpeg,image/svg+xml,image/webp,.png,.jpg,.jpeg,.svg,.webp"
+                  class="sr-only"
+                />
+              </label>
+
+              <p id="logo-optimization-info" class="hidden text-xs font-medium text-fugo-charcoal tabular-nums"></p>
+
+              <div class="space-y-1.5">
+                <label for="input-logoUrl" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                  O pegar URL externa de logotipo (opcional)
+                </label>
+                <input
+                  id="input-logoUrl"
+                  type="text"
+                  placeholder="https://... o vacío para usar emblema SVG"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+                />
+              </div>
+            </div>
+
+            <!-- Vistas Previas Dobles: Cápsula #121417 sobre Blanco y Bloque Carbón #1F2328 -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Preview sobre Blanco con Cápsula #121417 -->
+              <div class="rounded-xl border border-fugo-border bg-white p-5 flex flex-col justify-between gap-4 min-h-[156px]">
+                <span class="text-xs font-bold uppercase tracking-wider text-fugo-muted">Barra Blanca (Cápsula #121417)</span>
+                <div class="py-1">
+                  <span data-fugo-logo-container class="logo-capsule inline-flex items-center justify-center gap-2.5">
+                    <span id="preview-logo-light" class="fugo-logo-slot inline-flex items-center justify-center shrink-0" data-fugo-logo-slot>
+                      <svg class="fugo-logo-default" width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="64" height="64" rx="14" fill="#1F2328"/>
+                        <path d="M18 19H46L41.5 27.5H27V33.5H39L35 41.5H27V50H18V19Z" fill="#F5B800"/>
+                        <circle cx="44.5" cy="44.5" r="5.5" fill="#E5E7EB"/>
+                      </svg>
+                      <img class="fugo-logo-img hidden h-[44px] sm:h-[48px] w-auto max-w-[210px] object-contain object-center" alt="Vista previa logotipo FuGo" referrerpolicy="no-referrer" />
+                    </span>
+                    <span class="fugo-wordmark fugo-brand text-2xl tracking-tight text-white">FuGo</span>
+                  </span>
+                </div>
+                <span class="text-xs text-fugo-muted">Cabecera y pie de página</span>
+              </div>
+
+              <!-- Preview sobre Carbón #1F2328 -->
+              <div class="rounded-xl border border-fugo-gold/50 bg-fugo-charcoal p-5 flex flex-col justify-between gap-4 min-h-[156px]">
+                <span class="text-xs font-bold uppercase tracking-wider text-fugo-gold-bright">Vista en Carbón (#1F2328)</span>
+                <div data-fugo-logo-container class="inline-flex items-center gap-3 py-1 rounded-lg">
+                  <span id="preview-logo-dark" class="fugo-logo-slot inline-flex items-center justify-center shrink-0" data-fugo-logo-slot>
+                    <svg class="fugo-logo-default" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect width="64" height="64" rx="14" fill="#121417" stroke="#F5B800" stroke-width="2"/>
+                      <path d="M18 19H46L41.5 27.5H27V33.5H39L35 41.5H27V50H18V19Z" fill="#F5B800"/>
+                      <circle cx="44.5" cy="44.5" r="5.5" fill="#E5E7EB"/>
+                    </svg>
+                    <img class="fugo-logo-img hidden h-[44px] sm:h-[48px] w-auto max-w-[210px] object-contain object-center" alt="Vista previa logotipo FuGo" referrerpolicy="no-referrer" />
+                  </span>
+                  <span class="fugo-wordmark fugo-brand text-2xl tracking-tight text-white">FuGo</span>
+                </div>
+                <span class="text-xs text-white/75">Bloques oscuros <span class="fugo-brand">FuGo</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque Datos de Contacto y Enlaces -->
+        <div class="rounded-2xl bg-fugo-surface border border-fugo-border p-6 sm:p-8 space-y-6">
+          <div class="border-b border-fugo-border pb-4">
+            <h2 class="font-display text-xl font-bold text-fugo-charcoal">Datos de Contacto, Ubicación y Enlaces</h2>
+            <p class="text-[16px] text-fugo-muted leading-[1.6] mt-0.5">
+              Información publicada automáticamente en la portada, páginas legales y pie de página.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-1.5">
+              <label for="input-correoSoporte" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                Correo de Soporte y Derechos ARCO
+              </label>
+              <input
+                id="input-correoSoporte"
+                type="email"
+                placeholder="frutigo33@gmail.com"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-telefonoSoporte" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                Teléfono de Soporte
+              </label>
+              <input
+                id="input-telefonoSoporte"
+                type="text"
+                placeholder="Ej. +52 33 1709 3598"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink tabular-nums focus:outline-none focus:border-fugo-charcoal"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-whatsappSoporte" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                WhatsApp de Soporte
+              </label>
+              <input
+                id="input-whatsappSoporte"
+                type="text"
+                placeholder="Ej. +52 33 1709 3598 o URL wa.me"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink tabular-nums focus:outline-none focus:border-fugo-charcoal"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-urlGooglePlay" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                Enlace de Descarga Final (Google Play)
+              </label>
+              <input
+                id="input-urlGooglePlay"
+                type="text"
+                placeholder="https://play.google.com/store/apps/details?id=com.frutigo.app"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-[15px] text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-ubicacionOperativa" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                Ubicación Operativa Pública
+              </label>
+              <input
+                id="input-ubicacionOperativa"
+                type="text"
+                placeholder="Cobertura urbana en México"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-fechaActualizacionLegal" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+                Fecha de Última Actualización Legal
+              </label>
+              <input
+                id="input-fechaActualizacionLegal"
+                type="text"
+                placeholder="30 de noviembre de 2026"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 2: Editor de Términos y Condiciones -->
+      <section id="panel-terminos" class="tab-panel hidden space-y-4">
+        <div class="rounded-2xl bg-fugo-surface border border-fugo-border p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-fugo-border pb-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-fugo-charcoal">Términos y Condiciones Generales (HTML)</h2>
+              <p class="text-[16px] text-fugo-muted leading-[1.6]">Precargado con las cláusulas vigentes de FuGo. Edita directamente el HTML o revisa la vista previa.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                id="btn-toggle-terminos-preview"
+                type="button"
+                class="px-3.5 py-2 min-h-[38px] rounded-lg border border-fugo-charcoal text-fugo-charcoal bg-white hover:bg-fugo-surface text-xs font-semibold cursor-pointer whitespace-nowrap"
+              >
+                Vista previa en vivo
+              </button>
+              <button
+                id="btn-reset-terminos"
+                type="button"
+                class="px-3.5 py-2 min-h-[38px] rounded-lg border border-fugo-border text-fugo-muted bg-white hover:text-fugo-charcoal text-xs font-semibold cursor-pointer whitespace-nowrap"
+              >
+                Restaurar texto predeterminado
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="textarea-terminos"
+            rows="22"
+            spellcheck="true"
+            class="w-full p-4 rounded-xl border border-fugo-border bg-white font-mono text-xs sm:text-sm text-fugo-ink leading-relaxed focus:outline-none focus:border-fugo-charcoal"
+          ></textarea>
+
+          <div id="preview-terminos" class="hidden rounded-xl border border-fugo-border bg-white p-6 sm:p-8 legal-prose max-h-[650px] overflow-y-auto"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 3: Editor de Aviso de Privacidad -->
+      <section id="panel-privacidad" class="tab-panel hidden space-y-4">
+        <div class="rounded-2xl bg-fugo-surface border border-fugo-border p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-fugo-border pb-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-fugo-charcoal">Aviso de Privacidad Integral (HTML)</h2>
+              <p class="text-[16px] text-fugo-muted leading-[1.6]">Precargado conforme a LFPDPPP y políticas de Google Play. Edita directamente o revisa la vista previa.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                id="btn-toggle-privacidad-preview"
+                type="button"
+                class="px-3.5 py-2 min-h-[38px] rounded-lg border border-fugo-charcoal text-fugo-charcoal bg-white hover:bg-fugo-surface text-xs font-semibold cursor-pointer whitespace-nowrap"
+              >
+                Vista previa en vivo
+              </button>
+              <button
+                id="btn-reset-privacidad"
+                type="button"
+                class="px-3.5 py-2 min-h-[38px] rounded-lg border border-fugo-border text-fugo-muted bg-white hover:text-fugo-charcoal text-xs font-semibold cursor-pointer whitespace-nowrap"
+              >
+                Restaurar texto predeterminado
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="textarea-privacidad"
+            rows="22"
+            spellcheck="true"
+            class="w-full p-4 rounded-xl border border-fugo-border bg-white font-mono text-xs sm:text-sm text-fugo-ink leading-relaxed focus:outline-none focus:border-fugo-charcoal"
+          ></textarea>
+
+          <div id="preview-privacidad" class="hidden rounded-xl border border-fugo-border bg-white p-6 sm:p-8 legal-prose max-h-[650px] overflow-y-auto"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN SIEMPRE VISIBLE: Seguridad / Cambiar Contraseña -->
+      <section class="rounded-2xl bg-fugo-surface border border-fugo-border p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-fugo-border pb-4">
+          <div>
+            <h2 class="font-display text-xl font-bold text-fugo-charcoal">Seguridad · Cambiar Contraseña</h2>
+            <p class="text-[16px] text-fugo-muted leading-[1.6] mt-0.5">
+              Actualiza la clave de acceso al panel en Firestore (<span class="font-mono text-sm">web_config/general.adminPassword</span>) para reemplazar la contraseña inicial.
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-md border border-fugo-gold bg-[#FFF9E6] text-[#7A5B00] text-xs font-bold whitespace-nowrap self-start sm:self-auto">
+            Acceso Protegido
+          </span>
+        </div>
+
+        <form id="password-change-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
+          <div class="flex-1 space-y-1.5">
+            <label for="input-new-password" class="block text-xs font-bold uppercase tracking-wider text-fugo-muted">
+              Nueva contraseña
+            </label>
+            <div class="relative">
+              <input
+                id="input-new-password"
+                type="password"
+                autocomplete="new-password"
+                minlength="4"
+                required
+                placeholder="Mínimo 4 caracteres"
+                class="w-full px-3.5 py-2.5 pr-12 rounded-lg border border-fugo-border bg-white text-sm text-fugo-ink focus:outline-none focus:border-fugo-charcoal"
+              />
+              <button
+                id="btn-toggle-new-pass"
+                type="button"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-semibold text-fugo-muted hover:text-fugo-charcoal cursor-pointer"
+              >
+                Ver
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="btn-update-password"
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[42px] rounded-xl bg-fugo-charcoal hover:bg-fugo-charcoal-hover text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span id="btn-update-password-label">Actualizar Contraseña</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase Firestore web_config/general (Acceso con contraseña + editor global) -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, onSnapshot, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const DEFAULT_ADMIN_PASSWORD = "123456";
+    const DEFAULT_GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.frutigo.app";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCm1EUlxSpq6doLX6BeYS6g2WoIs3_fots",
+      authDomain: "frutigo3.firebaseapp.com",
+      projectId: "frutigo3",
+      storageBucket: "frutigo3.firebasestorage.app",
+      messagingSenderId: "239107098556",
+      appId: "1:239107098556:web:d2887637bb2ff100200db9",
+      measurementId: "G-SV2WM3V74X"
+    };
+    const FIRESTORE_DATABASE_ID = "ai-studio-frutigolegal-e24f3e6d-e4ee-4427-b37c-c816732f16a6";
+    const LOGO_CACHE_KEY = "fugo_logo_url_cache";
+
+    const DEFAULT_TERMINOS_HTML = `<p>
+  El presente instrumento establece los Términos y Condiciones Generales que rigen el acceso, registro y uso de la plataforma tecnológica de movilidad urbana denominada comercialmente <strong>FuGo</strong> (abreviatura comercial de <strong>FrutiGo</strong>, vinculada al dominio oficial <strong>https://frutigo.com.mx</strong>), propiedad y bajo la titularidad de <strong>Alberto Reyes Sandoval</strong>, operando como plataforma de movilidad urbana en México (Cobertura urbana en México).
+</p>
+
+<h2>Cláusula 1. Aceptación y Naturaleza Tecnológica de Intermediación</h2>
+<p>
+  Al crear una cuenta, acceder a la aplicación móvil o utilizar cualquiera de los módulos digitales de <strong>FuGo / FrutiGo</strong>, el usuario pasajero, usuario solicitante, conductor o administrador manifiesta su aceptación plena, expresa e irrevocable de los presentes Términos y Condiciones. Si no está de acuerdo con alguna disposición aquí prevista, deberá abstenerse de utilizar la plataforma.
+</p>
+<p>
+  <strong>FuGo / FrutiGo</strong> es exclusivamente una plataforma tecnológica de intermediación digital que conecta en tiempo real a usuarios que requieren traslados urbanos con conductores independientes que prestan servicios de movilidad privada o taxi. FuGo no es una empresa de transporte público ni privado, no es propietaria de los vehículos registrados ni ejerce relación laboral, de subordinación, agencia o sociedad con los conductores independientes, quienes operan bajo su exclusiva cuenta, riesgo y responsabilidad jurídica y fiscal.
+</p>
+
+<h2>Cláusula 2. Registro, Verificación y Código PIN (OTP) de Seguridad</h2>
+<p>
+  Para utilizar la plataforma como pasajero o conductor es indispensable contar con mayoría de edad legal (18 años cumplidos), capacidad jurídica para contratar y proporcionar datos verídicos y actualizados. Todo conductor que solicite activación deberá acreditar y mantener vigentes en todo momento su licencia de conducir correspondiente, tarjeta de circulación, identificación oficial vigente y póliza de seguro automotriz emitida por institución autorizada por la CNSF con cobertura de responsabilidad civil para ocupantes y pasajeros.
+</p>
+<p>
+  Para blindar la identidad del pasajero y evitar abordar unidades equivocadas, <strong>FuGo genera automáticamente en cada servicio un código PIN único y aleatorio con longitud variable de 4, 5 o 6 dígitos</strong>, el cual debe ser ingresado y validado por el conductor antes de iniciar el viaje. El traslado no iniciará formalmente ni se validará el abordaje hasta que el conductor capture el PIN proporcionado al pasajero o al tercero beneficiario en la aplicación o enlace web de seguimiento.
+</p>
+
+<h2>Cláusula 3. Tarifa Cerrada Garantizada, Geocercas, Pagos con Stripe y Propinas Post-Viaje</h2>
+<p>
+  Antes de confirmar cualquier solicitud de traslado, FuGo calcula y muestra al usuario una <strong>Tarifa Cerrada Garantizada</strong> determinada mediante puntos de origen y destino dentro de las <strong>geocercas</strong> operativas autorizadas. El importe exhibido al confirmar el viaje constituye el precio final del trayecto, sin incrementos sorpresivos derivados de congestionamiento vial ordinario ni cargos ocultos, salvo que el usuario modifique expresamente el destino o agregue paradas adicionales durante el curso del traslado.
+</p>
+<p>
+  Los pagos electrónicos dentro de la plataforma son procesados de forma segura y tokenizada a través de <strong>Stripe</strong>, cumpliendo con los estándares internacionales de seguridad financiera PCI-DSS. FuGo no almacena números completos de tarjetas bancarias ni códigos de seguridad (CVV). Adicionalmente, al concluir satisfactoriamente el servicio, el pasajero podrá otorgar voluntariamente <strong>propinas post-viaje</strong> al conductor; dichas propinas se entregan al <strong>100 % netas para el conductor</strong>, sin retención ni comisión operativa por parte de la plataforma (sujeto únicamente a las comisiones propias del procesador bancario cuando apliquen conforme al flujo de dispersión).
+</p>
+
+<h2>Cláusula 4. Solicitud de Viajes para Terceros y Enlace Web de Seguimiento Temporal</h2>
+<p>
+  El usuario titular registrado podrá solicitar traslados en favor de familiares, adultos mayores, colaboradores o terceros ("Viajes para Terceros"), indicando los datos básicos de contacto del beneficiario (de manera opcional desde su agenda o por captura manual).
+</p>
+<p>
+  Para comodidad y seguridad del pasajero tercero, la plataforma genera un <strong>enlace web de seguimiento temporal</strong> único que permite visualizar en tiempo real la ubicación del vehículo asignado, los datos de identificación de la unidad y el conductor, así como consultar el <strong>código PIN único y aleatorio de abordaje (de 4, 5 o 6 dígitos)</strong> directamente desde cualquier navegador móvil, <strong>sin necesidad de descargar ni instalar la aplicación FuGo</strong>. Dicho enlace caduca automáticamente al concluir el traslado. El titular de la cuenta que solicita el viaje asume plena responsabilidad por el comportamiento del tercero beneficiario y por el pago del servicio.
+</p>
+
+<h2>Cláusula 5. Modelo de Membresías Fijas para Conductores (0 % Comisión por Viaje)</h2>
+<p>
+  A diferencia de esquemas tradicionales basados en porcentajes abusivos por trayecto, FuGo opera bajo un modelo justo de <strong>0 % de comisión por viaje</strong> para conductores con membresía activa. El conductor cubre exclusivamente una <strong>membresía mensual fija</strong> previamente informada dentro de su panel, conservando íntegro el 100 % de las tarifas cobradas por sus servicios realizados a través de la aplicación. El impago o vencimiento de la membresía suspenderá temporalmente la recepción de solicitudes y los beneficios asociados hasta su regularización.
+</p>
+
+<h2>Cláusula 6. Programa de Afiliación "Taxi – Auto Particular" (Esquema 70/30)</h2>
+<p>
+  FuGo establece un programa colaborativo de afiliación denominado <strong>"Taxi – Auto Particular"</strong>, mediante el cual conductores de taxi formalmente registrados pueden invitar y vincular vehículos particulares a la plataforma bajo las siguientes reglas estrictas y acumulativas:
+</p>
+<ul>
+  <li><strong>Distribución 70/30:</strong> De los ingresos generados por concepto de membresías pagadas de los autos particulares vinculados directamente por el taxista afiliador, corresponderá un reparto del <strong>70 % para el taxista afiliador</strong> y un <strong>30 % para el fondo operativo y social de FuGo</strong>.</li>
+  <li><strong>Límite de Unidades:</strong> Cada perfil de taxista verificado podrá vincular un <strong>máximo de 3 autos particulares activos</strong> de forma simultánea.</li>
+  <li><strong>Candado de Membresía al Corriente:</strong> Para tener derecho a recibir y conservar la participación del 70 %, el taxista afiliador deberá mantener su propia membresía personal (o exención social vigente) estrictamente al corriente.</li>
+  <li><strong>Estándar Mínimo de Calidad (4.2 Estrellas):</strong> Tanto el taxista como las unidades vinculadas deben sostener una calificación promedio mínima obligatoria de <strong>4.2 estrellas</strong> sobre 5.0.</li>
+  <li><strong>Revisión Manual por Quejas y Limpieza:</strong> Cualquier reporte recurrente de pasajeros respecto a trato inadecuado, conducción riesgosa, fallas mecánicas o falta de limpieza e higiene de la unidad facultará a FuGo para someter la cuenta a <strong>revisión manual administrativa</strong> y, en su caso, aplicar suspensión preventiva o baja definitiva.</li>
+  <li><strong>No Acumulación Retroactiva durante Suspensiones:</strong> Durante cualquier periodo en que el taxista o su cuenta se encuentren suspendidos, inactivos o con membresía vencida, <strong>no se generará ni acumulará saldo retroactivo</strong> derivado del esquema 70/30; los derechos de participación únicamente se devengan mientras la cuenta permanezca activa, validada y al corriente.</li>
+</ul>
+
+<h2>Cláusula 6 Bis. Programa de Apoyo Social "Huella FuGo" para Taxistas Adultos Mayores</h2>
+<p>
+  En reconocimiento a la trayectoria y labor de los trabajadores del volante de edad avanzada, FuGo instituye el programa social <strong>"Huella FuGo – Adultos Mayores"</strong> bajo los siguientes criterios obligatorios:
+</p>
+<ul>
+  <li><strong>Elegibilidad:</strong> Dirigido a taxistas de <strong>60 años de edad o más</strong> que acrediten ser dueños titulares de la unidad/concesión o choferes activos debidamente validados en operación cotidiana.</li>
+  <li><strong>Estudio Socioeconómico Previo Obligatorio:</strong> La incorporación al beneficio requiere la aprobación de un estudio socioeconómico y verificación documental presencial o digital practicada por el equipo de FuGo, cuyo contenido será tratado bajo estricta confidencialidad.</li>
+  <li><strong>Beneficios Otorgados:</strong> Los taxistas aprobados dentro del programa recibirán una <strong>exención del 100 % en el pago de su membresía fija</strong> de plataforma y conservarán <strong>derecho pleno al esquema colaborativo 70/30</strong> de la Cláusula 6, siempre que mantengan el estándar mínimo de calidad (4.2 estrellas), limpieza y respeto a los pasajeros.</li>
+</ul>
+
+<h2>Cláusula 6 Ter. Programa Social CRIT Teletón</h2>
+<p>
+  Como parte integral de la misión social de <strong>Huella FuGo</strong>, la plataforma destina recursos para apoyar la movilidad de familias en situación de vulnerabilidad que asisten a rehabilitación médica:
+</p>
+<ul>
+  <li><strong>Beneficio Mensual:</strong> Se otorgarán hasta <strong>2 viajes gratuitos al mes</strong> por perfil familiar debidamente verificado perteneciente al <strong>CRIT Teletón</strong>.</li>
+  <li><strong>Geocerca Específica:</strong> Los traslados gratuitos estarán delimitados exclusivamente a viajes cuyo punto de origen o destino corresponda a la <strong>geocerca oficial del CRIT Teletón</strong> dentro de la zona operativa vigente.</li>
+  <li><strong>Sustentabilidad Financiera Exclusiva:</strong> Los traslados de este programa serán <strong>financiados exclusivamente hasta el saldo disponible acumulado en la bolsa del 30 %</strong> proveniente del esquema colaborativo "Taxi – Auto Particular" (Cláusula 6), sin generar obligación de financiamiento ilimitado ni deuda financiera adicional fuera de los fondos disponibles en dicha reserva social.</li>
+</ul>
+
+<h2>Cláusula 7. Paneles de Flota ("Flota Pro") y Administradores de Zona</h2>
+<p>
+  FuGo pone a disposición de propietarios de flotillas vehiculares el módulo <strong>"Flota Pro"</strong> para supervisar la operación, desempeño y liquidación de sus unidades registradas, así como licencias operativas para <strong>Administradores de Zona</strong> debidamente autorizados mediante convenio independiente. Los Administradores de Zona tendrán a su cargo la expansión, atención local y validación documental dentro de su perímetro geográfico asignado, percibiendo una participación de entre el <strong>10 % y el 15 % sobre los ingresos netos recaudados por membresías dentro de su plaza</strong>, conforme a las métricas y niveles de cumplimiento pactados por escrito.
+</p>
+
+<h2>Cláusula 8. Módulos Futuros de la Plataforma</h2>
+<p>
+  La infraestructura tecnológica de FuGo / FrutiGo podrá habilitar progresivamente módulos complementarios dentro del mismo ecosistema digital, incluyendo categorías de <strong>SUV Familiar</strong>, servicios de <strong>Paquetería Urbana</strong>, <strong>Fletes Interurbanos</strong> y un <strong>Marketplace</strong> de comercio local. La activación de cada módulo estará sujeta a sus propios tarifarios, coberturas de seguro y reglas operativas específicas publicadas oportunamente.
+</p>
+
+<h2>Cláusula 9. Conductas Prohibidas y Causales de Baja</h2>
+<p>
+  Queda estrictamente prohibido utilizar la plataforma para transportar mercancías ilícitas, sustancias prohibidas o armas; manipular coordenadas GPS mediante software fraudulento; compartir cuentas de conductor con personas no verificadas; cobrar montos superiores a la Tarifa Cerrada Garantizada; discriminar o agredir física o verbalmente a pasajeros o conductores; o realizar ingeniería inversa sobre los sistemas de FuGo. El incumplimiento de cualquiera de estas conductas facultará la suspensión inmediata o cancelación definitiva de la cuenta, sin perjuicio de las acciones legales correspondientes.
+</p>
+
+<h2>Cláusula 10. Limitación de Responsabilidad</h2>
+<p>
+  En la máxima medida permitida por la legislación mexicana aplicable, FuGo / FrutiGo no será responsable por retrasos ocasionados por casos fortuitos, fuerza mayor, bloqueos viales, condiciones climatológicas adversas, fallas en redes de telecomunicaciones de terceros ni por actos u omisiones ilícitos atribuibles exclusivamente a usuarios o conductores independientes durante el trayecto. No obstante, la plataforma mantendrá canales de soporte activos y colaborará con las autoridades competentes ante cualquier incidente debidamente reportado.
+</p>
+
+<h2>Cláusula 11. Propiedad Intelectual y Jurisdicción</h2>
+<p>
+  Las marcas denominativas y mixtas <strong>FuGo</strong> y <strong>FrutiGo</strong>, su diseño visual, código fuente, algoritmos de cálculo de tarifa cerrada, bases de datos y contenidos legales pertenecen exclusivamente a su titular <strong>Alberto Reyes Sandoval</strong>. Queda prohibida su reproducción, copia o explotación comercial no autorizada.
+</p>
+<p>
+  Para la interpretación, cumplimiento y ejecución de los presentes Términos y Condiciones, las partes se someten expresamente a las leyes federales y estatales vigentes en los Estados Unidos Mexicanos y a la jurisdicción de los tribunales competentes en la ciudad de <strong>Guadalajara, Jalisco, México</strong>, renunciando a cualquier otro fuero que pudiera corresponderles por razón de su domicilio presente o futuro.
+</p>`;
+
+    const DEFAULT_PRIVACIDAD_HTML = `<p>
+  En cumplimiento con lo establecido por la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong>, su Reglamento y los lineamientos aplicables de las políticas para desarrolladores de <strong>Google Play</strong>, se emite el presente <strong>Aviso de Privacidad Integral</strong> correspondiente a la plataforma de movilidad urbana <strong>FuGo</strong> (abreviatura comercial de <strong>FrutiGo</strong>, vinculada al dominio oficial <strong>https://frutigo.com.mx</strong>).
+</p>
+
+<h2>1. Identidad y Domicilio del Responsable</h2>
+<p>
+  El responsable del tratamiento y resguardo de sus datos personales es <strong>Alberto Reyes Sandoval</strong>, titular de la plataforma <strong>FuGo (abreviatura comercial de FrutiGo)</strong>, con operación en Cobertura urbana en México, y correo oficial de atención y privacidad: <strong>frutigo33@gmail.com</strong>.
+</p>
+
+<h2>2. Datos Personales que Recabamos</h2>
+<p>Para operar la plataforma de manera segura y conforme a la modalidad de servicio elegida, podemos recabar las siguientes categorías de datos:</p>
+<ul>
+  <li><strong>Datos de Identificación y Contacto:</strong> Nombre completo, número telefónico, correo electrónico, fotografía de perfil y credenciales de verificación.</li>
+  <li><strong>Datos Técnicos de Seguridad por Viaje:</strong> Para cada traslado se genera un <strong>código PIN aleatorio temporal (de 4, 5 o 6 dígitos)</strong> destinado exclusivamente para autenticación presencial al abordar y prevención de fraudes, eliminándose su validez al concluir el traslado.</li>
+  <li><strong>Documentación de Conductores y Unidades (Resguardo Confidencial):</strong> Identificación oficial vigente, licencia de conducir, tarjeta de circulación, póliza de seguro vehicular CNSF, fotografías de la unidad, constancia fiscal y datos bancarios para dispersión de ingresos o esquema 70/30.</li>
+  <li><strong>Datos Sensibles y Estudios Socioeconómicos (Programas Sociales Huella FuGo):</strong> Información socioeconómica, comprobantes de edad (60+ años), titularidad o actividad operativa para el apoyo a Taxistas Adultos Mayores, así como constancias de pertenencia al <strong>CRIT Teletón</strong> para familias beneficiarias. Todos los expedientes y estudios socioeconómicos son resguardados bajo estrictas medidas de confidencialidad y acceso restringido.</li>
+  <li><strong>Datos Financieros Tokenizados:</strong> Información de pago procesada exclusivamente mediante <strong>Stripe</strong>.</li>
+</ul>
+
+<h2>3. Permisos de Dispositivo: Ubicación GPS y Contactos (Políticas de Google Play)</h2>
+<h3>a) Ubicación GPS en Primer y Segundo Plano</h3>
+<p>
+  La aplicación <strong>FuGo</strong> recopila datos de ubicación precisa (GPS) en <strong>primer plano</strong> cuando el usuario solicita un traslado y calcula su Tarifa Cerrada Garantizada dentro de nuestras geocercas. En el caso de conductores conectados en servicio o durante <strong>viajes activos</strong>, la aplicación también recopila datos de geolocalización en <strong>segundo plano</strong> incluso cuando la pantalla está bloqueada o la aplicación minimizada, con el único propósito de:
+</p>
+<ul>
+  <li>Asignar viajes cercanos en tiempo real y validar entradas o salidas de geocercas (incluyendo geocercas del CRIT Teletón).</li>
+  <li>Habilitar el <strong>enlace web de seguimiento temporal</strong> para seguridad del pasajero y de quienes solicitan Viajes para Terceros.</li>
+  <li>Calcular trayectos, verificar el inicio/fin mediante código PIN aleatorio temporal (de 4, 5 o 6 dígitos) y prevenir fraudes operativos.</li>
+</ul>
+<p>La recopilación de ubicación en segundo plano se detiene inmediatamente cuando el conductor finaliza el viaje activo o se desconecta de la plataforma.</p>
+
+<h3>b) Acceso Opcional a Contactos (Viajes para Terceros)</h3>
+<p>
+  De forma estrictamente <strong>opcional y bajo consentimiento expreso del usuario</strong>, la aplicación puede solicitar permiso de lectura puntual sobre su agenda de contactos únicamente cuando el usuario presiona la función de <strong>"Viajes para Terceros"</strong> para seleccionar el nombre y número telefónico de un familiar o acompañante y enviarle su enlace temporal de rastreo y código PIN único y aleatorio de abordaje (de 4, 5 o 6 dígitos). FuGo <strong>no</strong> carga, almacena masivamente ni comercializa su libreta de contactos.
+</p>
+
+<h2>4. Pagos Tokenizados con Stripe</h2>
+<p>
+  Todos los cobros con tarjeta de crédito o débito, membresías fijas de conductores y propinas post-viaje son procesados directamente por <strong>Stripe</strong> bajo estándares certificados <strong>PCI-DSS Nivel 1</strong>. FuGo recibe únicamente identificadores tokenizados de transacción y los últimos dígitos de referencia, sin almacenar ni tener acceso al número completo de tarjeta ni al código de seguridad (CVV).
+</p>
+
+<h2>5. Finalidades del Tratamiento</h2>
+<ul>
+  <li><strong>Finalidades Primarias (necesarias para el servicio):</strong> Creación y verificación de cuenta, cálculo de Tarifa Cerrada Garantizada, asignación de traslados, autenticación presencial al abordar mediante código PIN aleatorio temporal (de 4, 5 o 6 dígitos) cuya validez se elimina al concluir el traslado, generación de enlaces web temporales de seguimiento, cobros vía Stripe, dispersión de propinas y reparto colaborativo 70/30, validación documental de conductores, dictaminación de apoyos sociales "Huella FuGo" y cumplimiento de obligaciones legales y fiscales.</li>
+  <li><strong>Finalidades Secundarias:</strong> Mejora continua de seguridad vial, prevención de fraude, métricas internas de calidad (estándar mínimo 4.2 estrellas) y atención de quejas o reportes de limpieza y servicio.</li>
+</ul>
+
+<h2>6. Transferencia de Datos Personales</h2>
+<p>
+  Sus datos personales no serán vendidos ni cedidos a terceros con fines publicitarios. Únicamente podrán transferirse en los casos legalmente previstos o estrictamente necesarios para operar el servicio: (i) a <strong>Stripe</strong> para el procesamiento de pagos; (ii) al pasajero y conductor asignados durante un traslado activo; (iii) a través del enlace web temporal de seguimiento generado explícitamente para un Viaje para Terceros; y (iv) a autoridades administrativas o judiciales competentes mediante requerimiento fundado y motivado.
+</p>
+
+<h2>7. Derechos ARCO, Revocación y Eliminación de Cuenta</h2>
+<p>
+  En todo momento usted tiene derecho a ejercer sus derechos <strong>ARCO</strong> (<strong>A</strong>cceso, <strong>R</strong>ectificación, <strong>C</strong>ancelación y <strong>O</strong>posición), así como a revocar su consentimiento o solicitar la eliminación definitiva de su cuenta y datos asociados, enviando una solicitud escrita al correo electrónico <strong>frutigo33@gmail.com</strong>.
+</p>
+<p>La solicitud deberá incluir: nombre completo del titular, correo o teléfono registrado en la cuenta FuGo, descripción clara del derecho ARCO que desea ejercer y copia digital de una identificación oficial para acreditar su identidad. Nuestro equipo dará respuesta en un plazo máximo de 20 días hábiles conforme a la LFPDPPP.</p>
+
+<h2>8. Cambios al Aviso de Privacidad</h2>
+<p>
+  FuGo se reserva el derecho de actualizar el presente Aviso de Privacidad para reflejar mejoras operativas o cambios legislativos. Cualquier modificación estará disponible permanentemente en esta página con su fecha de última actualización.
+</p>`;
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+
+    let isAdminUnlocked = false;
+    let currentStoredPassword = DEFAULT_ADMIN_PASSWORD;
+
+    // DOM Elements
+    const authGate = document.getElementById("auth-gate");
+    const adminWorkspace = document.getElementById("admin-workspace");
+    const authErrorBox = document.getElementById("auth-error-box");
+    const authErrorMsg = document.getElementById("auth-error-msg");
+    const loginForm = document.getElementById("login-form");
+    const inputAdminPassword = document.getElementById("input-admin-password");
+    const btnToggleLoginPass = document.getElementById("btn-toggle-login-pass");
+    const btnPasswordLogin = document.getElementById("btn-password-login");
+    const btnLoginLabel = document.getElementById("btn-login-label");
+    const btnLogout = document.getElementById("btn-logout");
+
+    const btnPublish = document.getElementById("btn-publish");
+    const btnPublishLabel = document.getElementById("btn-publish-label");
+    const statusBanner = document.getElementById("status-banner");
+    const statusBannerText = document.getElementById("status-banner-text");
+    const statusBannerClose = document.getElementById("status-banner-close");
+
+    // Fields
+    const inputLogoUrl = document.getElementById("input-logoUrl");
+    const logoFileInput = document.getElementById("logo-file-input");
+    const logoDropzone = document.getElementById("logo-dropzone");
+    const logoOptInfo = document.getElementById("logo-optimization-info");
+    const btnResetLogo = document.getElementById("btn-reset-logo");
+
+    const inputCorreo = document.getElementById("input-correoSoporte");
+    const inputTelefono = document.getElementById("input-telefonoSoporte");
+    const inputWhatsapp = document.getElementById("input-whatsappSoporte");
+    const inputGooglePlay = document.getElementById("input-urlGooglePlay");
+    const inputUbicacion = document.getElementById("input-ubicacionOperativa");
+    const inputFechaLegal = document.getElementById("input-fechaActualizacionLegal");
+
+    const textareaTerminos = document.getElementById("textarea-terminos");
+    const previewTerminos = document.getElementById("preview-terminos");
+    const btnToggleTerminosPreview = document.getElementById("btn-toggle-terminos-preview");
+    const btnResetTerminos = document.getElementById("btn-reset-terminos");
+
+    const textareaPrivacidad = document.getElementById("textarea-privacidad");
+    const previewPrivacidad = document.getElementById("preview-privacidad");
+    const btnTogglePrivacidadPreview = document.getElementById("btn-toggle-privacidad-preview");
+    const btnResetPrivacidad = document.getElementById("btn-reset-privacidad");
+
+    // Password change elements
+    const passwordChangeForm = document.getElementById("password-change-form");
+    const inputNewPassword = document.getElementById("input-new-password");
+    const btnToggleNewPass = document.getElementById("btn-toggle-new-pass");
+    const btnUpdatePassword = document.getElementById("btn-update-password");
+    const btnUpdatePasswordLabel = document.getElementById("btn-update-password-label");
+
+    function sanitizeLegalHtml(rawHtml) {
+      const template = document.createElement("template");
+      template.innerHTML = rawHtml;
+      template.content.querySelectorAll("script, iframe, object, embed, link, meta, style").forEach((el) => el.remove());
+      template.content.querySelectorAll("*").forEach((el) => {
+        Array.from(el.attributes).forEach((attr) => {
+          const name = attr.name.toLowerCase();
+          const val = (attr.value || "").toLowerCase().trim();
+          if (name.startsWith("on") || val.startsWith("javascript:")) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return template.innerHTML;
+    }
+
+    function showStatus(type, msg) {
+      statusBanner.classList.remove("hidden", "border-fugo-charcoal/40", "bg-fugo-surface", "text-fugo-charcoal", "border-red-300", "bg-red-50", "text-red-900");
+      if (type === "success") {
+        statusBanner.classList.add("border-fugo-charcoal/40", "bg-fugo-surface", "text-fugo-charcoal");
+      } else {
+        statusBanner.classList.add("border-red-300", "bg-red-50", "text-red-900");
+      }
+      statusBannerText.textContent = msg;
+    }
+
+    statusBannerClose.addEventListener("click", () => statusBanner.classList.add("hidden"));
+
+    function renderLogoPreviews(url) {
+      const cleanUrl = typeof url === "string" ? url.trim() : "";
+      document.querySelectorAll(".fugo-logo-slot, [data-fugo-logo-slot]").forEach((slot) => {
+        const svgEl = slot.querySelector(".fugo-logo-default");
+        const imgEl = slot.querySelector(".fugo-logo-img");
+        const container = slot.closest("[data-fugo-logo-container], .logo-capsule") || slot.parentElement;
+        const wordmarkEl = container ? container.querySelector(".fugo-wordmark") : null;
+        if (!svgEl || !imgEl) return;
+
+        const showUploaded = () => {
+          svgEl.classList.add("hidden");
+          svgEl.style.display = "none";
+          if (wordmarkEl) {
+            wordmarkEl.classList.add("hidden");
+            wordmarkEl.style.display = "none";
+          }
+          if (container) container.classList.add("has-uploaded-logo");
+          imgEl.style.objectFit = "contain";
+          imgEl.style.transform = "";
+          imgEl.classList.remove("hidden");
+          imgEl.style.display = "block";
+        };
+
+        const showFallback = () => {
+          if (container) container.classList.remove("has-uploaded-logo");
+          imgEl.classList.add("hidden");
+          imgEl.style.display = "none";
+          imgEl.style.transform = "";
+          imgEl.removeAttribute("src");
+          svgEl.classList.remove("hidden");
+          svgEl.style.display = "";
+          if (wordmarkEl) {
+            wordmarkEl.classList.remove("hidden");
+            wordmarkEl.style.display = "";
+          }
+        };
+
+        if (cleanUrl) {
+          imgEl.onload = showUploaded;
+          imgEl.onerror = showFallback;
+          if (imgEl.getAttribute("src") !== cleanUrl) {
+            imgEl.setAttribute("src", cleanUrl);
+          }
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            showUploaded();
+          }
+        } else {
+          imgEl.onload = null;
+          imgEl.onerror = null;
+          showFallback();
+        }
+      });
+    }
+
+    try {
+      const cachedLogo = localStorage.getItem(LOGO_CACHE_KEY);
+      if (cachedLogo) renderLogoPreviews(cachedLogo);
+    } catch {}
+
+    // Escucha en tiempo real de logo y clave admin desde Firestore
+    onSnapshot(doc(db, "web_config", "general"), (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data() || {};
+      if (d.adminPassword && String(d.adminPassword).trim()) {
+        currentStoredPassword = String(d.adminPassword).trim();
+      } else {
+        currentStoredPassword = DEFAULT_ADMIN_PASSWORD;
+      }
+
+      const liveLogo = (d.logoUrl || "").trim();
+      try {
+        if (liveLogo) localStorage.setItem(LOGO_CACHE_KEY, liveLogo);
+        else localStorage.removeItem(LOGO_CACHE_KEY);
+      } catch {}
+      renderLogoPreviews(liveLogo);
+    });
+
+    // Mostrar / ocultar contraseña en login y cambio de clave
+    btnToggleLoginPass.addEventListener("click", () => {
+      const show = inputAdminPassword.type === "password";
+      inputAdminPassword.type = show ? "text" : "password";
+      btnToggleLoginPass.textContent = show ? "Ocultar" : "Ver";
+    });
+
+    btnToggleNewPass.addEventListener("click", () => {
+      const show = inputNewPassword.type === "password";
+      inputNewPassword.type = show ? "text" : "password";
+      btnToggleNewPass.textContent = show ? "Ocultar" : "Ver";
+    });
+
+    inputLogoUrl.addEventListener("input", () => {
+      renderLogoPreviews(inputLogoUrl.value);
+    });
+
+    btnResetLogo.addEventListener("click", () => {
+      inputLogoUrl.value = "";
+      logoOptInfo.classList.add("hidden");
+      renderLogoPreviews("");
+      showStatus("success", "Emblema SVG predeterminado restaurado en la vista previa. Pulsa 'Guardar y Publicar Cambios' para aplicarlo.");
+    });
+
+    // Optimización automática de imagen subida (PNG, JPG, SVG o WEBP -> máx 400px de ancho transparente)
+    async function optimizeLogoFile(file) {
+      const validTypes = ["image/png", "image/jpeg", "image/svg+xml", "image/webp"];
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      if (!validTypes.includes(file.type) && !["png", "jpg", "jpeg", "svg", "webp"].includes(ext)) {
+        throw new Error("Formato no compatible. Usa PNG, JPG, SVG o WEBP.");
+      }
+
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
+        reader.readAsDataURL(file);
+      });
+
+      const img = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("El archivo no es una imagen válida."));
+        image.src = dataUrl;
+      });
+
+      const MAX_WIDTH = 400;
+      const srcW = img.naturalWidth || img.width || 400;
+      const srcH = img.naturalHeight || img.height || 120;
+      const baseW = ext === "svg" && srcW < 200 ? MAX_WIDTH : srcW;
+      const targetW = Math.min(baseW, MAX_WIDTH);
+      const targetH = Math.max(1, Math.round((srcH * targetW) / srcW));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, targetW, targetH);
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+
+      let outUrl = canvas.toDataURL("image/png");
+      const webpUrl = canvas.toDataURL("image/webp", 0.92);
+      if (webpUrl && webpUrl.startsWith("data:image/webp") && webpUrl.length < outUrl.length) {
+        outUrl = webpUrl;
+      }
+      if (outUrl.length > 400000) {
+        outUrl = canvas.toDataURL("image/webp", 0.78);
+      }
+
+      const kb = Math.round((outUrl.length * 0.75) / 1024);
+      return { dataUrl: outUrl, width: targetW, height: targetH, kb };
+    }
+
+    async function handleFileSelected(file) {
+      if (!file) return;
+      try {
+        logoOptInfo.textContent = "Optimizando logotipo…";
+        logoOptInfo.classList.remove("hidden");
+        const result = await optimizeLogoFile(file);
+        inputLogoUrl.value = result.dataUrl;
+        renderLogoPreviews(result.dataUrl);
+        logoOptInfo.textContent = `Logotipo optimizado: ${result.width} × ${result.height} px (${result.kb} KB listos para Firestore).`;
+      } catch (err) {
+        logoOptInfo.classList.add("hidden");
+        showStatus("error", err?.message || "No se pudo procesar la imagen.");
+      }
+    }
+
+    logoFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      handleFileSelected(file);
+      logoFileInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach((ev) => {
+      logoDropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        logoDropzone.classList.add("dropzone-active");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((ev) => {
+      logoDropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        logoDropzone.classList.remove("dropzone-active");
+      });
+    });
+
+    logoDropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      handleFileSelected(file);
+    });
+
+    // Pestañas
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.getAttribute("data-tab") === target;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.toggle("bg-white", active);
+          b.classList.toggle("text-fugo-charcoal", active);
+          b.classList.toggle("border", active);
+          b.classList.toggle("border-fugo-border", active);
+          b.classList.toggle("shadow-xs", active);
+          b.classList.toggle("text-fugo-muted", !active);
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `panel-${target}`);
+        });
+      });
+    });
+
+    // Vista Previa Legal
+    function setupLegalToggle(btnToggle, btnReset, textarea, previewEl, defaultHtml) {
+      let showingPreview = false;
+      btnToggle.addEventListener("click", () => {
+        showingPreview = !showingPreview;
+        if (showingPreview) {
+          previewEl.innerHTML = sanitizeLegalHtml(textarea.value);
+          textarea.classList.add("hidden");
+          previewEl.classList.remove("hidden");
+          btnToggle.textContent = "Volver al editor HTML";
+        } else {
+          previewEl.classList.add("hidden");
+          textarea.classList.remove("hidden");
+          btnToggle.textContent = "Vista previa en vivo";
+        }
+      });
+
+      btnReset.addEventListener("click", () => {
+        textarea.value = defaultHtml;
+        if (showingPreview) {
+          previewEl.innerHTML = sanitizeLegalHtml(defaultHtml);
+        }
+        showStatus("success", "Texto legal predeterminado cargado en el editor. Pulsa 'Guardar y Publicar Cambios' para publicarlo.");
+      });
+    }
+
+    setupLegalToggle(btnToggleTerminosPreview, btnResetTerminos, textareaTerminos, previewTerminos, DEFAULT_TERMINOS_HTML);
+    setupLegalToggle(btnTogglePrivacidadPreview, btnResetPrivacidad, textareaPrivacidad, previewPrivacidad, DEFAULT_PRIVACIDAD_HTML);
+
+    // Cargar configuración actual desde Firestore
+    async function loadWebConfig() {
+      inputLogoUrl.value = "";
+      inputCorreo.value = "frutigo33@gmail.com";
+      inputTelefono.value = "";
+      inputWhatsapp.value = "";
+      inputGooglePlay.value = DEFAULT_GOOGLE_PLAY_URL;
+      inputUbicacion.value = "Cobertura urbana en México";
+      inputFechaLegal.value = "30 de noviembre de 2026";
+      textareaTerminos.value = DEFAULT_TERMINOS_HTML;
+      textareaPrivacidad.value = DEFAULT_PRIVACIDAD_HTML;
+
+      try {
+        const snap = await getDoc(doc(db, "web_config", "general"));
+        if (snap.exists()) {
+          const d = snap.data() || {};
+          inputLogoUrl.value = d.logoUrl || "";
+          inputCorreo.value = d.correoSoporte || "frutigo33@gmail.com";
+          inputTelefono.value = d.telefonoSoporte || "";
+          inputWhatsapp.value = d.whatsappSoporte || "";
+          const rawGp = (d.urlGooglePlay || "").trim();
+          inputGooglePlay.value = !rawGp || rawGp === "#descargar" ? DEFAULT_GOOGLE_PLAY_URL : rawGp;
+          const rawUbic = (d.ubicacionOperativa || "").trim();
+          inputUbicacion.value = !rawUbic || /zapopan|guadalajara/i.test(rawUbic) ? "Cobertura urbana en México" : rawUbic;
+          inputFechaLegal.value = d.fechaActualizacionLegal || "30 de noviembre de 2026";
+          if (d.contenidoTerminosHtml && d.contenidoTerminosHtml.trim().length > 20) {
+            textareaTerminos.value = d.contenidoTerminosHtml;
+          }
+          if (d.contenidoPrivacidadHtml && d.contenidoPrivacidadHtml.trim().length > 20) {
+            textareaPrivacidad.value = d.contenidoPrivacidadHtml;
+          }
+          renderLogoPreviews(inputLogoUrl.value);
+        } else {
+          renderLogoPreviews("");
+        }
+      } catch (err) {
+        console.error("Error leyendo web_config/general:", err);
+        showStatus("error", "No se pudo leer la configuración previa de Firestore. Se muestran los textos predeterminados.");
+      }
+    }
+
+    // Login con Contraseña contra web_config/general.adminPassword (default 123456)
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authErrorBox.classList.add("hidden");
+      const entered = (inputAdminPassword.value || "").trim();
+      if (!entered) return;
+
+      btnPasswordLogin.disabled = true;
+      btnLoginLabel.textContent = "Verificando…";
+
+      try {
+        let validPass = DEFAULT_ADMIN_PASSWORD;
+        try {
+          const snap = await getDoc(doc(db, "web_config", "general"));
+          if (snap.exists()) {
+            const d = snap.data() || {};
+            if (d.adminPassword && String(d.adminPassword).trim()) {
+              validPass = String(d.adminPassword).trim();
+            }
+          }
+        } catch (readErr) {
+          console.warn("Validación en modo respaldo:", readErr?.message || readErr);
+          validPass = currentStoredPassword || DEFAULT_ADMIN_PASSWORD;
+        }
+
+        currentStoredPassword = validPass;
+
+        if (entered !== validPass) {
+          authErrorBox.classList.remove("hidden");
+          authErrorMsg.textContent = "La contraseña ingresada no coincide con la clave registrada.";
+          inputAdminPassword.select();
+          return;
+        }
+
+        isAdminUnlocked = true;
+        inputAdminPassword.value = "";
+        authGate.classList.add("hidden");
+        adminWorkspace.classList.remove("hidden");
+        await loadWebConfig();
+      } finally {
+        btnPasswordLogin.disabled = false;
+        btnLoginLabel.textContent = "Ingresar al Panel";
+      }
+    });
+
+    btnLogout.addEventListener("click", () => {
+      isAdminUnlocked = false;
+      adminWorkspace.classList.add("hidden");
+      authGate.classList.remove("hidden");
+      inputAdminPassword.value = "";
+      statusBanner.classList.add("hidden");
+    });
+
+    // Guardar y Publicar Cambios Generales en Firestore
+    btnPublish.addEventListener("click", async () => {
+      if (!isAdminUnlocked) {
+        showStatus("error", "Sesión bloqueada. Vuelve a iniciar sesión.");
+        return;
+      }
+
+      btnPublish.disabled = true;
+      btnPublishLabel.textContent = "Publicando en Firestore…";
+
+      try {
+        const payload = {
+          logoUrl: (inputLogoUrl.value || "").trim(),
+          correoSoporte: (inputCorreo.value || "frutigo33@gmail.com").trim(),
+          telefonoSoporte: (inputTelefono.value || "").trim(),
+          whatsappSoporte: (inputWhatsapp.value || "").trim(),
+          urlGooglePlay: (inputGooglePlay.value || "").trim() || DEFAULT_GOOGLE_PLAY_URL,
+          ubicacionOperativa: (inputUbicacion.value || "Cobertura urbana en México").trim(),
+          fechaActualizacionLegal: (inputFechaLegal.value || "30 de noviembre de 2026").trim(),
+          contenidoTerminosHtml: textareaTerminos.value,
+          contenidoPrivacidadHtml: textareaPrivacidad.value,
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "web_config", "general"), payload, { merge: true });
+        try {
+          if (payload.logoUrl) localStorage.setItem(LOGO_CACHE_KEY, payload.logoUrl);
+          else localStorage.removeItem(LOGO_CACHE_KEY);
+        } catch {}
+        renderLogoPreviews(payload.logoUrl);
+        showStatus("success", "Cambios guardados y publicados en vivo en web_config/general.");
+      } catch (err) {
+        console.error("Error al publicar en Firestore:", err);
+        showStatus("error", "Error al guardar en Firestore: " + (err?.message || "Verifica permisos o tamaño de la imagen."));
+      } finally {
+        btnPublish.disabled = false;
+        btnPublishLabel.textContent = "Guardar y Publicar Cambios";
+      }
+    });
+
+    // Actualizar Contraseña de Administrador en Firestore
+    passwordChangeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUnlocked) {
+        showStatus("error", "Sesión bloqueada.");
+        return;
+      }
+
+      const nextPass = (inputNewPassword.value || "").trim();
+      if (nextPass.length < 4) {
+        showStatus("error", "La nueva contraseña debe tener al menos 4 caracteres.");
+        return;
+      }
+
+      btnUpdatePassword.disabled = true;
+      btnUpdatePasswordLabel.textContent = "Actualizando…";
+
+      try {
+        await setDoc(
+          doc(db, "web_config", "general"),
+          {
+            adminPassword: nextPass,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        currentStoredPassword = nextPass;
+        inputNewPassword.value = "";
+        showStatus("success", "Contraseña de administrador actualizada correctamente en Firestore.");
+      } catch (err) {
+        console.error("Error al actualizar contraseña:", err);
+        showStatus("error", "No se pudo actualizar la contraseña: " + (err?.message || "Error de red."));
+      } finally {
+        btnUpdatePassword.disabled = false;
+        btnUpdatePasswordLabel.textContent = "Actualizar Contraseña";
+      }
+    });
+  </script>
+</body>
+</html>

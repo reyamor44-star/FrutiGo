@@ -8,6 +8,7 @@
     
     <!-- Favicon & Touch Icons Oficiales con el Nuevo Logo 3D de FrutiGo Driver -->
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -191,6 +192,33 @@
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
     <script type="text/javascript" src="https://js.openpay.mx/openpay.v1.min.js"></script>
     <script type="text/javascript" src="https://js.openpay.mx/openpay-data.v1.min.js"></script>
+
+    <!-- Firebase SDK Configuración Oficial frutigo3 -->
+    <script type="module">
+      import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+      import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-analytics.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCm1EUlxSpq6doLX6BeYS6g2WoIs3_fots",
+        authDomain: "frutigo3.firebaseapp.com",
+        projectId: "frutigo3",
+        storageBucket: "frutigo3.firebasestorage.app",
+        messagingSenderId: "239107098556",
+        appId: "1:239107098556:web:b6d80dd4c5f8c953200db9",
+        measurementId: "G-N6T3QQFYPD"
+      };
+
+      // Initialize Firebase
+      const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+      isSupported().then((supported) => {
+        if (supported) {
+          const analytics = getAnalytics(app);
+          window._firebaseAnalytics = analytics;
+        }
+      }).catch(() => {});
+      window._firebaseApp = app;
+      window.firebaseConfig = firebaseConfig;
+    </script>
   </head>
   <body>
     <!-- Fallback HTML semántico e indexable para motores de búsqueda y rastreadores (Bingbot / Googlebot) -->

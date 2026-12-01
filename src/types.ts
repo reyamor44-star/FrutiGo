@@ -109,7 +109,7 @@ export interface PdfConfig {
   appNoticeText?: string;
 }
 
-export type ActiveView = "legal" | "tienda" | "admin" | "registro";
+export type ActiveView = "legal" | "tienda" | "admin" | "registro" | "renta-de-plataforma" | "proveedor" | "listaprecios";
 
 export interface AppRegistrationData {
   id?: string;
@@ -137,7 +137,7 @@ export interface ClientProfile {
 }
 
 export interface LandingPageContent {
-  id: "taxis" | "ciudad-a-ciudad" | "fletes-y-carga" | "taxi-pet";
+  id: "taxis" | "ciudad-a-ciudad" | "fletes-y-carga" | "taxi-pet" | "renta-de-plataforma" | "listaprecios" | string;
   path: string;
   url: string;
   filename: string;
